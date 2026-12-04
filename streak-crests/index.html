@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legendary Streak Crests — Tier I to Tier X</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #06070d;
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(245, 158, 11, 0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 85% 95%, rgba(56, 189, 248, 0.06) 0%, transparent 70%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    .font-mythic {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Obsidian Glassmorphic Crest Card */
+    .crest-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(17, 20, 31, 0.90) 0%, rgba(9, 11, 18, 0.96) 60%, rgba(14, 17, 27, 0.92) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border, rgba(255, 255, 255, 0.1));
+      box-shadow:
+        0 20px 45px -15px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10),
+        0 0 32px -12px var(--card-glow, transparent);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .crest-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--card-border-hover, rgba(255, 255, 255, 0.28));
+      box-shadow:
+        0 28px 55px -12px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 0 46px -8px var(--card-glow, transparent);
+    }
+
+    /* Ambient Spotlight Behind Each Trophy */
+    .emblem-aura {
+      position: absolute;
+      width: 155px;
+      height: 155px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, var(--card-glow) 0%, transparent 72%);
+      filter: blur(18px);
+      opacity: 0.75;
+      pointer-events: none;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .crest-card:hover .emblem-aura {
+      transform: scale(1.16);
+      opacity: 1;
+    }
+
+    /* Subtle Float on Hover */
+    .crest-svg {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.65));
+    }
+
+    .crest-card:hover .crest-svg {
+      transform: scale(1.06) translateY(-3px);
+      filter: drop-shadow(0 14px 24px var(--card-glow));
+    }
+  </style>
+</head>
+<body class="py-10 px-4 sm:px-8 lg:px-12 selection:bg-amber-500/30">
+
+  <!-- Refined Minimal Header -->
+  <header class="max-w-7xl mx-auto text-center mb-12">
+    <div class="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-white/[0.03] border border-white/10 mb-4">
+      <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
+      <span class="font-mono-code text-[11px] font-semibold tracking-[0.24em] text-slate-300 uppercase">
+        TIER I — TIER X
+      </span>
+      <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
+    </div>
+
+    <h1 class="font-mythic text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[0.14em] uppercase bg-gradient-to-b from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
+      LEGENDARY STREAK CRESTS
+    </h1>
+    <p class="mt-2.5 text-xs sm:text-sm text-slate-400 tracking-wide max-w-xl mx-auto">
+      10-Tier Forged Medal, Shield &amp; Trophy Collection • Hover any crest to copy its standalone inline SVG
+    </p>
+  </header>
+
+  <!-- 10-Crest Responsive Grid -->
+  <main class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 sm:gap-6">
+
+    <!-- ==================== LEVEL 01: EMBER SPARK ==================== -->
+    <article
+      class="crest-card group rounded-2xl p-5 flex flex-col items-center justify-between overflow-hidden"
+      style="--card-border: rgba(245, 158, 11, 0.25); --card-border-hover: rgba(245, 158, 11, 0.6); --card-glow: rgba(245, 158, 11, 0.35);"
+    >
+      <!-- Corner Filigree -->
+      <svg class="absolute top-2.5 left-2.5 w-6 h-6 opacity-40 pointer-events-none" viewBox="0 0 24 24" fill="none">
+        <path d="M1 10V3C1 1.89543 1.89543 1 3 1H10" stroke="#f59e0b" stroke-width="1.2"/>
+      </svg>
+      <svg class="absolute top-2.5 right-2.5 w-6 h-6 opacity-40 pointer-events-none" viewBox="0 0 24 24" fill="none">
+        <path d="M23 10V3C23 1.89543 22.1046 1 21 1H14" stroke="#f59e0b" stroke-width="1.2"/>
+      </svg>
+
+      <!-- Top Bar: Tier + Copy Button -->
+      <div class="w-full flex items-center justify-between z-10">
+        <span class="font-mono-code text-[10px] font-semibold tracking-widest text-amber-400/90 uppercase">TIER I</span>
+        <button
+          type="button"
+          onclick="copyCrestSvg(this)"
+          title="Copy standalone SVG"
+          class="opacity-70 sm:opacity-0 group-hover:opacity-100 focus:opacity-100 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/[0.06] hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-[10px] font-mono-code text-slate-300 hover:text-amber-200 transition-all cursor-pointer"
+        >
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>SVG</span>
+        </button>
+      </div>
+
+      <!-- SVG Emblem Container -->
+      <div class="relative w-44 h-44 my-2 flex items-center justify-center">
+        <div class="emblem-aura"></div>
+        <svg class="crest-svg w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lvl1Iron" x1="40" y1="30" x2="160" y2="170" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#475569"/>
+              <stop offset="50%" stop-color="#1e293b"/>
+              <stop offset="100%" stop-color="#0f172a"/>
+            </linearGradient>
+            <linearGradient id="lvl1Rim" x1="50" y1="30" x2="150" y2="170" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fde68a"/>
+              <stop offset="45%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#92400e"/>
+            </linearGradient>
+            <radialGradient id="lvl1Core" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="35%" stop-color="#fcd34d"/>
+              <stop offset="75%" stop-color="#ea580c"/>
+              <stop offset="100%" stop-color="#7c2d12"/>
+            </radialGradient>
+          </defs>
+          <!-- Subtle Outer Ring -->
+          <circle cx="100" cy="100" r="74" stroke="#f59e0b" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 5"/>
+          <!-- Top Bail Ring -->
+          <circle cx="100" cy="24" r="7" stroke="url(#lvl1Rim)" stroke-width="3" fill="#0f172a"/>
+          <rect x="95" y="29" width="10" height="7" rx="1.5" fill="url(#lvl1Rim)"/>
+          <!-- Forged Iron Diamond Frame -->
+          <polygon points="100,34 162,100 100,166 38,100" fill="url(#lvl1Iron)" stroke="url(#lvl1Rim)" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- Inner Chamfer Bevel -->
+          <polygon points="100,45 151,100 100,155 49,100" fill="none" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.2"/>
+          <!-- Corner Rivets -->
+          <circle cx="100" cy="41" r="2" fill="#fde68a"/>
+          <circle cx="155" cy="100" r="2" fill="#fde68a"/>
+          <circle cx="100" cy="159" r="2" fill="#fde68a"/>
+          <circle cx="45" cy="100" r="2" fill="#fde68a"/>
+          <!-- Glowing Flame-Core Gem -->
+          <path d="M100 66 C113 84, 124 94, 124 110 C124 124, 113 134, 100 134 C87 134, 76 124, 76 110 C76 96, 86 86, 94 76 C93 84, 97 88, 100 84 C102 79, 100 72, 100 66 Z" fill="url(#lvl1Core)"/>
+          <!-- Gem Specular Facet -->
+          <path d="M100 74 C107 87, 113 95, 113 107 C113 115, 107 121, 100 121 C96 121, 93 118, 92 113 C96 114, 101 110, 101 102 C101 94, 98 85, 100 74 Z" fill="#ffffff" fill-opacity="0.45"/>
+        </svg>
+      </div>
+
+      <!-- Bottom Metadata -->
+      <div class="w-full text-center z-10 pt-2 border-t border-white/[0.06]">
+        <div class="font-mono-code text-[11px] font-semibold tracking-[0.2em] text-slate-400">LEVEL 01</div>
+        <h2 class="font-mythic text-sm font-bold tracking-[0.12em] text-amber-300 mt-0.5 uppercase">Ember Spark</h2>
+        <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 font-mono-code text-[10px] font-semibold text-amber-300">
+          1 DAY
+        </span>
+      </div>
+    </article>
+
+    <!-- ==================== LEVEL 02: BRONZE VANGUARD ==================== -->
+    <article
+      class="crest-card group rounded-2xl p-5 flex flex-col items-center justify-between overflow-hidden"
+      style="--card-border: rgba(217, 119, 6, 0.28); --card-border-hover: rgba(234, 88, 12, 0.65); --card-glow: rgba(217, 119, 6, 0.38);"
+    >
+      <svg class="absolute top-2.5 left-2.5 w-6 h-6 opacity-40 pointer-events-none" viewBox="0 0 24 24" fill="none">
+        <path d="M1 10V3C1 1.89543 1.89543 1 3 1H10" stroke="#ea580c" stroke-width="1.2"/>
+      </svg>
+      <svg class="absolute top-2.5 right-2.5 w-6 h-6 opacity-40 pointer-events-none" viewBox="0 0 24 24" fill="none">
+        <path d="M23 10V3C23 1.89543 22.1046 1 21 1H14" stroke="#ea580c" stroke-width="1.2"/>
+      </svg>
+
+      <div class="w-full flex items-center justify-between z-10">
+        <span class="font-mono-code text-[10px] font-semibold tracking-widest text-orange-400/90 uppercase">TIER II</span>
+        <button
+          type="button"
+          onclick="copyCrestSvg(this)"
+          title="Copy standalone SVG"
+          class="opacity-70 sm:opacity-0 group-hover:opacity-100 focus:opacity-100 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/[0.06] hover:bg-orange-500/20 border border-white/10 hover:border-orange-400/40 text-[10px] font-mono-code text-slate-300 hover:text-orange-200 transition-all cursor-pointer"
+        >
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>SVG</span>
+        </button>
+      </div>
+
+      <div class="relative w-44 h-44 my-2 flex items-center justify-center">
+        <div class="emblem-aura"></div>
+        <svg class="crest-svg w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lvl2Bronze" x1="35" y1="25" x2="165" y2="175" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fed7aa"/>
+              <stop offset="35%" stop-color="#d97706"/>
+              <stop offset="75%" stop-color="#9a3412"/>
+              <stop offset="100%" stop-color="#431407"/>
+            </linearGradient>
+            <linearGradient id="lvl2Plate" x1="100" y1="35" x2="100" y2="165" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#291d18"/>
+              <stop offset="100%" stop-color="#120c0a"/>
+            </linearGradient>
+          </defs>
+          <!-- Engraved Chevron Side Wings -->
+          <path d="M44 74 L18 64 L26 88 L44 94 Z" fill="url(#lvl2Bronze)" opacity="0.85"/>
+          <path d="M44 102 L22 98 L30 118 L44 120 Z" fill="url(#lvl2Bronze)" opacity="0.65"/>
+          <path d="M156 74 L182 64 L174 88 L156 94 Z" fill="url(#lvl2Bronze)" opacity="0.85"/>
+          <path d="M156 102 L178 98 L170 118 L156 120 Z" fill="url(#lvl2Bronze)" opacity="0.65"/>
+          <!-- Forged Bronze Hexagonal Shield -->
+          <polygon points="100,28 158,60 158,132 100,172 42,132 42,60" fill="url(#lvl2Plate)" stroke="url(#lvl2Bronze)" stroke-width="4" stroke-linejoin="round"/>
+          <!-- Inner Shield Border -->
+          <polygon points="100,38 149,65 149,127 100,161 51,127 51,65" fill="none" stroke="#fb923c" stroke-opacity="0.45" stroke-width="1.3"/>
+          <!-- Engraved V-Chevrons -->
+          <path d="M66 84 L100 112 L134 84" stroke="url(#lvl2Bronze)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M72 106 L100 130 L128 106" stroke="#fdba74" stroke-opacity="0.75" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Top Crest Gem -->
+          <polygon points="100,48 112,62 100,76 88,62" fill="url(#lvl2Bronze)" stroke="#ffedd5" stroke-width="1"/>
+          <!-- Dual Side Rivets -->
+          <circle cx="51" cy="65" r="3" fill="#fed7aa"/>
+          <circle cx="149" cy="65" r="3" fill="#fed7aa"/>
+          <circle cx="51" cy="127" r="3" fill="#fed7aa"/>
+          <circle cx="149" cy="127" r="3" fill="#fed7aa"/>
+        </svg>
+      </div>
+
+      <div class="w-full text-center z-10 pt-2 border-t border-white/[0.06]">
+        <div class="font-mono-code text-[11px] font-semibold tracking-[0.2em] text-slate-400">LEVEL 02</div>
+        <h2 class="font-mythic text-sm font-bold tracking-[0.12em] text-orange-300 mt-0.5 uppercase">Bronze Vanguard</h2>
+        <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/30 font-mono-code text-[10px] font-semibold text-orange-300">
+          3 DAYS
+        </span>
+      </div>
+    </article>
+
+    <!-- ==================== LEVEL 03: SILVER SENTINEL ==================== -->
+    <article
+      class="crest-card group rounded-2xl p-5 flex flex-col items-center justify-between overflow-hidden"
+      style="--card-border: rgba(148, 163, 184, 0.30); --card-border-hover: rgba(226, 232, 240, 0.70); --card-glow: rgba(148, 163, 184, 0.38);"
+    >
+      <svg class="absolute top-2.5 left-2.5 w-6 h-6 opacity-40 pointer-events-none" viewBox="0 0 24 24" fill="none">
+        <path d="M1 10V3C1 1.89543 1.89543 1 3 1H10" stroke="#cbd5e1" stroke-width="1.2"/>
+      </svg>
+      <svg class="absolute top-2.5 right-2.5 w-6 h-6 opacity-40 pointer-events-none" viewBox="0 0 24 24" fill="none">
+        <path d="M23 10V3C23 1.89543 22.1046 1 21 1H14" stroke="#cbd5e1" stroke-width="1.2"/>
+      </svg>
+
+      <div class="w-full flex items-center justify-between z-10">
+        <span class="font-mono-code text-[10px] font-semibold tracking-widest text-slate-300 uppercase">TIER III</span>
+        <button
+          type="button"
+          onclick="copyCrestSvg(this)"
+          title="Copy standalone SVG"
+          class="opacity-70 sm:opacity-0 group-hover:opacity-100 focus:opacity-100 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/[0.06] hover:bg-slate-400/20 border border-white/10 hover:border-slate-300/40 text-[10px] font-mono-code text-slate-300 hover:text-white transition-all cursor-pointer"
+        >
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>SVG</span>
+        </button>
+      </div>
+
+      <div class="relative w-44 h-44 my-2 flex items-center justify-center">
+        <div class="emblem-aura"></div>
+        <svg class="crest-svg w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lvl3Silver" x1="30" y1="20" x2="170" y2="180" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="35%" stop-color="#cbd5e1"/>
+              <stop offset="70%" stop-color="#64748b"/>
+              <stop offset="100%" stop-color="#334155"/>
+            </linearGradient>
+            <radialGradient id="lvl3Dial" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#1e293b"/>
+              <stop offset="100%" stop-color="#090d16"/>
+            </radialGradient>
+          </defs>
+          <!-- Ribbon-like Side Fins -->
+          <path d="M36 82 L12 72 L20 100 L12 128 L36 118 Z" fill="url(#lvl3Silver)" opacity="0.8"/>
+          <path d="M164 82 L188 72 L180 100 L188 128 L164 118 Z" fill="url(#lvl3Silver)" opacity="0.8"/>
+          <!-- Top Crown Lug -->
+          <polygon points="88,30 100,18 112,30 108,38 92,38" fill="url(#lvl3Silver)"/>
+          <!-- Sterling Silver Octagonal Medal -->
+          <polygon points="100,32 148,52 168,100 148,148 100,168 52,148 32,100 52,52" fill="url(#lvl3Dial)" stroke="url(#lvl3Silver)" stroke-width="4"/>
+          <!-- Concentric Compass Rings -->
+          <circle cx="100" cy="100" r="54" stroke="#e2e8f0" stroke-opacity="0.45" stroke-width="1.2"/>
+          <circle cx="100" cy="100" r="44" stroke="#94a3b8" stroke-opacity="0.5" stroke-width="1" stroke-dasharray="4 3"/>
+          <!-- Cardinal Compass Ticks -->
+          <line x1="100" y1="40" x2="100" y2="52" stroke="#ffffff" stroke-width="2"/>
+          <line x1="100" y1="148" x2="100" y2="160" stroke="#ffffff" stroke-width="2"/>
+          <line x1="40" y1="100" x2="52" y2="100" stroke="#ffffff" stroke-width="2"/>
+          <line x1="148" y1="100" x2="160" y2="100" stroke="#ffffff" stroke-width="2"/>
+          <!-- 4-Point Sterling Star Core -->
+          <polygon points="100,56 112,88 144,100 112,112 100,144 88,112 56,100 88,88" fill="url(#lvl3Silver)"/>
+          <!-- Light Facet Overlay -->
+          <polygon points="100,56 112,88 100,100 88,88" fill="#ffffff" fill-opacity="0.65"/>
+          <circle cx="100" cy="100" r="8" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="w-full text-center z-10 pt-2 border-t border-white/[0.06]">
+        <div class="font-mono-code text-[11px] font-semibold tracking-[0.2em] text-slate-400">LEVEL 03</div>
+        <h2 class="font-mythic text-sm font-bold tracking-[0.12em] text-slate-200 mt-0.5 uppercase">Silver Sentinel</h2>
+        <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-slate-400/10 border border-slate-400/30 font-mono-code text-[10px] font-semibold text-slate-200">
+          7 DAYS
+        </span>
+      </div>
+    </article>
+
+    <!-- ==================== LEVEL 04: VIRIDIAN WARDEN ==================== -->
+    <article
+      class="crest-card group rounded-2xl p-5 flex flex-col items-center justify-between overflow-hidden"
+      style="--card-border: rgba(16, 185, 129, 0.28); --card-border-hover: rgba(52, 211, 153, 0.68); --card-glow: rgba(16, 185, 129, 0.40);"
+    >
+      <svg class="absolute top-2.5 left-2.5 w-6 h-6 opacity-40 pointer-events-none" viewBox="0 0 24 24" fill="none">
+        <path d="M1 10V3C1 1.89543 1.89543 1 3 1H10" stroke="#10b981" stroke-width="1.2"/>
+      </svg>
+      <svg class="absolute top-2.5 right-2.5 w-6 h-6 opacity-40 pointer-events-none" viewBox="0 0 24 24" fill="none">
+        <path d="M23 10V3C23 1.89543 22.1046 1 21 1H14" stroke="#10b981" stroke-width="1.2"/>
+      </svg>
+
+      <div class="w-full flex items-center justify-between z-10">
+        <span class="font-mono-code text-[10px] font-semibold tracking-widest text-emerald-400 uppercase">TIER IV</span>
+        <button
+          type="button"
+          onclick="copyCrestSvg(this)"
+          title="Copy standalone SVG"
+          class="opacity-70 sm:opacity-0 group-hover:opacity-100 focus:opacity-100 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/[0.06] hover:bg-emerald-500/20 border border-white/10 hover:border-emerald-400/40 text-[10px] font-mono-code text-slate-300 hover:text-emerald-200 transition-all cursor-pointer"
+        >
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>SVG</span>
+        </button>
+      </div>
+
+      <div class="relative w-44 h-44 my-2 flex items-center justify-center">
+        <div class="emblem-aura"></div>
+        <svg class="crest-svg w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lvl4Emerald" x1="50" y1="30" x2="150" y2="170" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#a7f3d0"/>
+              <stop offset="45%" stop-color="#10b981"/>
+              <stop offset="100%" stop-color="#064e3b"/>
+            </linearGradient>
+            <linearGradient id="lvl4Steel" x1="30" y1="40" x2="170" y2="160" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#e2e8f0"/>
+              <stop offset="50%" stop-color="#64748b"/>
+              <stop offset="100%" stop-color="#1e293b"/>
+            </linearGradient>
+          </defs>
+          <!-- Sculpted Laurel Wreath Left & Right -->
+          <g fill="url(#lvl4Emerald)">
+            <ellipse cx="42" cy="126" rx="11" ry="5" transform="rotate(-35 42 126)"/>
+            <ellipse cx="34" cy="108" rx="12" ry="5" transform="rotate(-15 34 108)"/>
+            <ellipse cx="35" cy="88" rx="12" ry="5" transform="rotate(12 35 88)"/>
+            <ellipse cx="44" cy="69" rx="11" ry="5" transform="rotate(35 44 69)"/>
+            <ellipse cx="59" cy="54" rx="10" ry="4.5" transform="rotate(55 59 54)"/>
+
+            <ellipse cx="158" cy="126" rx="11" ry="5" transform="rotate(35 158 126)"/>
+            <ellipse cx="166" cy="108" rx="12" ry="5" transform="rotate(15 166 108)"/>
+            <ellipse cx="165" cy="88" rx="12" ry="5" transform="rotate(-12 165 88)"/>
+            <ellipse cx="156" cy="69" rx="11" ry="5" transform="rotate(-35 156 69)"/>
+            <ellipse cx="141" cy="54" rx="10" ry="4.5" transform="rotate(-55 141 54)"/>
+          </g>
+          <!-- Laurel Stem Arcs -->
+          <path d="M84 162 C52 150, 36 122, 38 92 C40 68, 52 52, 68 42" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+          <path d="M116 162 C148 150, 164 122, 162 92 C160 68, 148 52, 132 42" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+          <!-- Brushed Steel Shield Medallion -->
+          <path d="M100 34 L144 56 L138 124 L100 156 L62 124 L56 56 Z" fill="#071310" stroke="url(#lvl4Steel)" stroke-width="3.5"/>
+          <path d="M100 44 L135 62 L130 119 L100 145 L70 119 L65 62 Z" fill="none" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.2"/>
+          <!-- Faceted Emerald Teardrop Crystal -->
+          <path d="M100 58 C100 58, 126 92, 126 112 C126 127, 114 136, 100 136 C86 136, 74 127, 74 112 C74 92, 100 58, 100 58 Z" fill="url(#lvl4Emerald)"/>
+          <!-- Crystal Internal Facets -->
+          <polygon points="100,58 114,106 100,136 86,106" fill="#ecfdf5" fill-opacity="0.32"/>
+          <polygon points="100,58 100,136 86,106" fill="#ffffff" fill-opacity="0.28"/>
+          <!-- Bottom Ribbon Knot -->
+          <polygon points="88,162 100,154 112,162 106,172 100,166 94,172" fill="url(#lvl4Emerald)"/>
+        </svg>
+      </div>
+
+      <div class="w-full text-center z-10 pt-2 border-t border-white/[0.06]">
+        <div class="font-mono-code text-[11px] font-semibold tracking-[0.2em] text-slate-400">LEVEL 04</div>
+        <h2 class="font-mythic text-sm font-bold tracking-[0.12em] text-emerald-300 mt-0.5 uppercase">Viridian Warden</h2>
+        <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 font-mono-code text-[10px] font-semibold text-emerald-300">
+          14 DAYS
+        </span>
+      </div>
+    </article>
+
+    <!-- ==================== LEVEL 05: AZURE TEMPEST ==================== -->
+    <article
+      class="crest-card group rounded-2xl p-5 flex flex-col items-center justify-between overflow-hidden"
+      style="--card-border: rgba(59, 130, 246, 0.30); --card-border-hover: rgba(96, 165, 250, 0.72); --card-glow: rgba(59, 130, 246, 0.44);"
+    >
+      <svg class="absolute top-2.5 left-2.5 w-6 h-6 opacity-40 pointer-events-none" viewBox="0 0 24 24" fill="none">
+        <path d="M1 10V3C1 1.89543 1.89543 1 3 1H10" stroke="#3b82f6" stroke-width="1.2"/>
+      </svg>
+      <svg class="absolute top-2.5 right-2.5 w-6 h-6 opacity-40 pointer-events-none" viewBox="0 0 24 24" fill="none">
+        <path d="M23 10V3C23 1.89543 22.1046 1 21 1H14" stroke="#3b82f6" stroke-width="1.2"/>
+      </svg>
+
+      <div class="w-full flex items-center justify-between z-10">
+        <span class="font-mono-code text-[10px] font-semibold tracking-widest text-blue-400 uppercase">TIER V</span>
+        <button
+          type="button"
+          onclick="copyCrestSvg(this)"
+          title="Copy standalone SVG"
+          class="opacity-70 sm:opacity-0 group-hover:opacity-100 focus:opacity-100 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/[0.06] hover:bg-blue-500/20 border border-white/10 hover:border-blue-400/40 text-[10px] font-mono-code text-slate-300 hover:text-blue-200 transition-all cursor-pointer"
+        >
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>SVG</span>
+        </button>
+      </div>
+
+      <div class="relative w-44 h-44 my-2 flex items-center justify-center">
+        <div class="emblem-aura"></div>
+        <svg class="crest-svg w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lvl5Cobalt" x1="30" y1="20" x2="170" y2="180" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#bae6fd"/>
+              <stop offset="45%" stop-color="#2563eb"/>
+              <stop offset="100%" stop-color="#1e3a8a"/>
+            </linearGradient>
+            <linearGradient id="lvl5Plat" x1="20" y1="100" x2="180" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f8fafc"/>
+              <stop offset="50%" stop-color="#93c5fd"/>
+              <stop offset="100%" stop-color="#f8fafc"/>
+            </linearGradient>
+          </defs>
+          <!-- Astrolabe Orbital Rings -->
+          <ellipse cx="100" cy="100" rx="82" ry="30" transform="rotate(-28 100 100)" stroke="url(#lvl5Plat)" stroke-width="1.5" stroke-opacity="0.65"/>
+          <ellipse cx="100" cy="100" rx="82" ry="30" transform="rotate(28 100 100)" stroke="url(#lvl5Plat)" stroke-width="1.5" stroke-opacity="0.65"/>
+          <circle cx="100" cy="100" r="64" stroke="#3b82f6" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <!-- 8-Pointed Tempest Star -->
+          <polygon points="100,22 116,74 168,52 130,96 178,100 130,116 156,158 112,132 100,178 88,132 44,158 70,116 22,100 70,96 32,52 84,74" fill="#081226" stroke="url(#lvl5Cobalt)" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Inner Platinum Octagon -->
+          <polygon points="100,52 134,66 148,100 134,134 100,148 66,134 52,100 66,66" fill="url(#lvl5Cobalt)" fill-opacity="0.3" stroke="#bfdbfe" stroke-width="1.5"/>
+          <!-- Central Tempest Core -->
+          <polygon points="100,66 126,100 100,134 74,100" fill="url(#lvl5Cobalt)" stroke="#ffffff" stroke-width="1.5"/>
+          <!-- Lightning Bolt Filigree -->
+          <polygon points="104,76 89,102 101,102 95,124 112,97 100,97" fill="#ffffff"/>
+          <!-- Orbital Nodes -->
+          <circle cx="29" cy="61" r="3.5" fill="#bae6fd"/>
+          <circle cx="171" cy="139" r="3.5" fill="#bae6fd"/>
+          <circle cx="171" cy="61" r="3.5" fill="#bae6fd"/>
+          <circle cx="29" cy="139" r="3.5" fill="#bae6fd"/>
+        </svg>
+      </div>
+
+      <div class="w-full text-center z-10 pt-2 border-t border-white/[0.06]">
+        <div class="font-mono-code text-[11px] font-semibold tracking-[0.2em] text-slate-400">LEVEL 05</div>
+        <h2 class="font-mythic text-sm font-bold tracking-[0.12em] text-blue-300 mt-0.5 uppercase">Azure Tempest</h2>
+        <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/30 font-mono-code text-[10px] font-semibold text-blue-300">
+          30 DAYS
+        </span>
+      </div>
+    </article>
+
+    <!-- ==================== LEVEL 06: AMETHYST SOVEREIGN ==================== -->
+    <article
+      class="crest-card group rounded-2xl p-5 flex flex-col items-center justify-between overflow-hidden"
+      style="--card-border: rgba(168, 85, 247, 0.32); --card-border-hover: rgba(192, 132, 252, 0.75); --card-glow: rgba(168, 85, 247, 0.46);"
+    >
+      <svg class="absolute top-2.5 left-2.5 w-6 h-6 opacity-40 pointer-events-none" viewBox="0 0 24 24" fill="none">
+        <path d="M1 10V3C1 1.89543 1.89543 1 3 1H10" stroke="#a855f7" stroke-width="1.2"/>
+      </svg>
+      <svg class="absolute top-2.5 right-2.5 w-6 h-6 opacity-40 pointer-events-none" viewBox="0 0 24 24" fill="none">
+        <path d="M23 10V3C23 1.89543 22.1046 1 21 1H14" stroke="#a855f7" stroke-width="1.2"/>
+      </svg>
+
+      <div class="w-full flex items-center justify-between z-10">
+        <span class="font-mono-code text-[10px] font-semibold tracking-widest text-purple-400 uppercase">TIER VI</span>
+        <button
+          type="button"
+          onclick="copyCrestSvg(this)"
+          title="Copy standalone SVG"
+          class="opacity-70 sm:opacity-0 group-hover:opacity-100 focus:opacity-100 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/[0.06] hover:bg-purple-500/20 border border-white/10 hover:border-purple-400/40 text-[10px] font-mono-code text-slate-300 hover:text-purple-200 transition-all cursor-pointer"
+        >
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>SVG</span>
+        </button>
+      </div>
+
+      <div class="relative w-44 h-44 my-2 flex items-center justify-center">
+        <div class="emblem-aura"></div>
+        <svg class="crest-svg w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lvl6Violet" x1="40" y1="20" x2="160" y2="180" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f3e8ff"/>
+              <stop offset="40%" stop-color="#a855f7"/>
+              <stop offset="100%" stop-color="#4c1d95"/>
+            </linearGradient>
+            <linearGradient id="lvl6Gold" x1="30" y1="30" x2="170" y2="170" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="50%" stop-color="#eab308"/>
+              <stop offset="100%" stop-color="#a16207"/>
+            </linearGradient>
+          </defs>
+          <!-- Sacred Mandala Ring -->
+          <circle cx="100" cy="105" r="68" stroke="url(#lvl6Gold)" stroke-width="1.2" stroke-opacity="0.45"/>
+          <polygon points="100,37 159,71 159,139 100,173 41,139 41,71" stroke="#c084fc" stroke-opacity="0.35" stroke-width="1.2" fill="none"/>
+          <!-- Royal Gold Swept Wings -->
+          <path d="M58 92 L16 68 L28 100 L14 118 L58 122 Z" fill="url(#lvl6Gold)" fill-opacity="0.85"/>
+          <path d="M142 92 L184 68 L172 100 L186 118 L142 122 Z" fill="url(#lvl6Gold)" fill-opacity="0.85"/>
+          <!-- Floating Sovereign Spire Top -->
+          <polygon points="100,14 109,32 100,42 91,32" fill="url(#lvl6Gold)" stroke="#ffffff" stroke-width="0.8"/>
+          <!-- Main Amethyst Crest Shield -->
+          <path d="M100 46 L146 68 L140 132 L100 166 L60 132 L54 68 Z" fill="#130924" stroke="url(#lvl6Gold)" stroke-width="3.5"/>
+          <!-- Inner Arcane Triangles -->
+          <polygon points="100,58 136,120 64,120" stroke="#d8b4fe" stroke-opacity="0.55" stroke-width="1.3" fill="none"/>
+          <polygon points="100,148 136,86 64,86" stroke="#eab308" stroke-opacity="0.55" stroke-width="1.3" fill="none"/>
+          <!-- Faceted Amethyst Sovereign Gem -->
+          <polygon points="100,72 122,104 100,136 78,104" fill="url(#lvl6Violet)" stroke="#fef08a" stroke-width="1.4"/>
+          <polygon points="100,72 100,136 78,104" fill="#ffffff" fill-opacity="0.3"/>
+          <circle cx="100" cy="104" r="5" fill="#ffffff"/>
+        </svg>
+      </div>
+
+      <div class="w-full text-center z-10 pt-2 border-t border-white/[0.06]">
+        <div class="font-mono-code text-[11px] font-semibold tracking-[0.2em] text-slate-400">LEVEL 06</div>
+        <h2 class="font-mythic text-sm font-bold tracking-[0.12em] text-purple-300 mt-0.5 uppercase">Amethyst Sovereign</h2>
+        <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/30 font-mono-code text-[10px] font-semibold text-purple-300">
+          60 DAYS
+        </span>
+      </div>
+    </article>
+
+    <!-- ==================== LEVEL 07: SOLAR PARAGON ==================== -->
+    <article
+      class="crest-card group rounded-2xl p-5 flex flex-col items-center justify-between overflow-hidden"
+      style="--card-border: rgba(234, 179, 8, 0.35); --card-border-hover: rgba(250, 204, 21, 0.78); --card-glow: rgba(234, 179, 8, 0.48);"
+    >
+      <svg class="absolute top-2.5 left-2.5 w-6 h-6 opacity-45 pointer-events-none" viewBox="0 0 24 24" fill="none">
+        <path d="M1 10V3C1 1.89543 1.89543 1 3 1H10" stroke="#eab308" stroke-width="1.2"/>
+      </svg>
+      <svg class="absolute top-2.5 right-2.5 w-6 h-6 opacity-45 pointer-events-none" viewBox="0 0 24 24" fill="none">
+        <path d="M23 10V3C23 1.89543 22.1046 1 21 1H14" stroke="#eab308" stroke-width="1.2"/>
+      </svg>
+
+      <div class="w-full flex items-center justify-between z-10">
+        <span class="font-mono-code text-[10px] font-semibold tracking-widest text-yellow-400 uppercase">TIER VII</span>
+        <button
+          type="button"
+          onclick="copyCrestSvg(this)"
+          title="Copy standalone SVG"
+          class="opacity-70 sm:opacity-0 group-hover:opacity-100 focus:opacity-100 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/[0.06] hover:bg-yellow-500/20 border border-white/10 hover:border-yellow-400/40 text-[10px] font-mono-code text-slate-300 hover:text-yellow-200 transition-all cursor-pointer"
+        >
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>SVG</span>
+        </button>
+      </div>
+
+      <div class="relative w-44 h-44 my-2 flex items-center justify-center">
+        <div class="emblem-aura"></div>
+        <svg class="crest-svg w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lvl7Gold" x1="30" y1="20" x2="170" y2="180" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fef9c3"/>
+              <stop offset="35%" stop-color="#facc15"/>
+              <stop offset="75%" stop-color="#ca8a04"/>
+              <stop offset="100%" stop-color="#713f12"/>
+            </linearGradient>
+            <radialGradient id="lvl7Ruby" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="40%" stop-color="#ef4444"/>
+              <stop offset="100%" stop-color="#7f1d1d"/>
+            </radialGradient>
+          </defs>
+          <!-- Sunburst Rays -->
+          <g stroke="url(#lvl7Gold)" stroke-width="2" stroke-linecap="round" opacity="0.75">
+            <line x1="100" y1="14" x2="100" y2="32"/>
+            <line x1="100" y1="168" x2="100" y2="186"/>
+            <line x1="57" y1="26" x2="66" y2="41"/>
+            <line x1="143" y1="26" x2="134" y2="41"/>
+            <line x1="57" y1="174" x2="66" y2="159"/>
+            <line x1="143" y1="174" x2="134" y2="159"/>
+          </g>
+          <!-- Dual Phoenix / Seraphic Wings -->
+          <path d="M58 84 L12 52 L28 88 L10 104 L34 118 L22 134 L62 128 Z" fill="url(#lvl7Gold)"/>
+          <path d="M142 84 L188 52 L172 88 L190 104 L166 118 L178 134 L138 128 Z" fill="url(#lvl7Gold)"/>
+          <!-- Radiant Sunburst Medal Ring -->
+          <circle cx="100" cy="100" r="56" fill="#171105" stroke="url(#lvl7Gold)" stroke-width="4.5"/>
+          <circle cx="100" cy="100" r="46" stroke="#fde047" stroke-opacity="0.5" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <!-- Flame Chalice Motif -->
+          <path d="M78 78 H122 L114 106 C112 114, 106 118, 100 118 C94 118, 88 114, 86 106 Z" fill="url(#lvl7Gold)"/>
+          <rect x="96" y="118" width="8" height="14" fill="url(#lvl7Gold)"/>
+          <path d="M84 132 H116 L120 138 H80 Z" fill="url(#lvl7Gold)"/>
+          <!-- Ruby-Gold Core Jewel -->
+          <circle cx="100" cy="94" r="12" fill="url(#lvl7Ruby)" stroke="#fef9c3" stroke-width="1.5"/>
+          <circle cx="96" cy="90" r="3" fill="#ffffff" fill-opacity="0.75"/>
+        </svg>
+      </div>
+
+      <div class="w-full text-center z-10 pt-2 border-t border-white/[0.06]">
+        <div class="font-mono-code text-[11px] font-semibold tracking-[0.2em] text-slate-400">LEVEL 07</div>
+        <h2 class="font-mythic text-sm font-bold tracking-[0.12em] text-yellow-300 mt-0.5 uppercase">Solar Paragon</h2>
+        <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-yellow-500/10 border border-yellow-500/30 font-mono-code text-[10px] font-semibold text-yellow-300">
+          100 DAYS
+        </span>
+      </div>
+    </article>
+
+    <!-- ==================== LEVEL 08: CRIMSON MYTHIC ==================== -->
+    <article
+      class="crest-card group rounded-2xl p-5 flex flex-col items-center justify-between overflow-hidden"
+      style="--card-border: rgba(244, 63, 94, 0.35); --card-border-hover: rgba(251, 113, 133, 0.78); --card-glow: rgba(244, 63, 94, 0.50);"
+    >
+      <svg class="absolute top-2.5 left-2.5 w-6 h-6 opacity-45 pointer-events-none" viewBox="0 0 24 24" fill="none">
+        <path d="M1 10V3C1 1.89543 1.89543 1 3 1H10" stroke="#f43f5e" stroke-width="1.2"/>
+      </svg>
+      <svg class="absolute top-2.5 right-2.5 w-6 h-6 opacity-45 pointer-events-none" viewBox="0 0 24 24" fill="none">
+        <path d="M23 10V3C23 1.89543 22.1046 1 21 1H14" stroke="#f43f5e" stroke-width="1.2"/>
+      </svg>
+
+      <div class="w-full flex items-center justify-between z-10">
+        <span class="font-mono-code text-[10px] font-semibold tracking-widest text-rose-400 uppercase">TIER VIII</span>
+        <button
+          type="button"
+          onclick="copyCrestSvg(this)"
+          title="Copy standalone SVG"
+          class="opacity-70 sm:opacity-0 group-hover:opacity-100 focus:opacity-100 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/[0.06] hover:bg-rose-500/20 border border-white/10 hover:border-rose-400/40 text-[10px] font-mono-code text-slate-300 hover:text-rose-200 transition-all cursor-pointer"
+        >
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>SVG</span>
+        </button>
+      </div>
+
+      <div class="relative w-44 h-44 my-2 flex items-center justify-center">
+        <div class="emblem-aura"></div>
+        <svg class="crest-svg w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lvl8Crimson" x1="40" y1="30" x2="160" y2="170" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fda4af"/>
+              <stop offset="40%" stop-color="#e11d48"/>
+              <stop offset="100%" stop-color="#4c0519"/>
+            </linearGradient>
+            <linearGradient id="lvl8GoldTrim" x1="30" y1="20" x2="170" y2="180" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="50%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#92400e"/>
+            </linearGradient>
+          </defs>
+          <!-- Imperial Crimson-Gold Pauldron Wings -->
+          <path d="M52 72 L14 54 L26 88 L12 108 L48 126 Z" fill="url(#lvl8Crimson)" stroke="url(#lvl8GoldTrim)" stroke-width="1.5"/>
+          <path d="M148 72 L186 54 L174 88 L188 108 L152 126 Z" fill="url(#lvl8Crimson)" stroke="url(#lvl8GoldTrim)" stroke-width="1.5"/>
+          <!-- Triple-Tiered Crown Spikes -->
+          <polygon points="74,48 80,26 92,42 100,16 108,42 120,26 126,48" fill="url(#lvl8GoldTrim)" stroke="#fff1f2" stroke-width="0.9"/>
+          <!-- Obsidian & Crimson Imperial Shield -->
+          <path d="M100 44 L152 66 L144 136 L100 176 L56 136 L48 66 Z" fill="#14060b" stroke="url(#lvl8GoldTrim)" stroke-width="4" stroke-linejoin="round"/>
+          <!-- Dragon-Scale Engravings -->
+          <path d="M68 82 Q84 94 100 82 Q116 94 132 82" stroke="#f43f5e" stroke-opacity="0.45" stroke-width="1.5" fill="none"/>
+          <path d="M66 102 Q83 114 100 102 Q117 114 134 102" stroke="#f43f5e" stroke-opacity="0.45" stroke-width="1.5" fill="none"/>
+          <path d="M72 122 Q86 134 100 122 Q114 134 128 122" stroke="#f43f5e" stroke-opacity="0.45" stroke-width="1.5" fill="none"/>
+          <!-- Blazing Crimson-Gold Core -->
+          <polygon points="100,66 126,104 100,148 74,104" fill="url(#lvl8Crimson)" stroke="url(#lvl8GoldTrim)" stroke-width="2"/>
+          <polygon points="100,80 114,104 100,130 86,104" fill="#ffe4e6" fill-opacity="0.45"/>
+          <circle cx="100" cy="104" r="5.5" fill="#ffffff"/>
+        </svg>
+      </div>
+
+      <div class="w-full text-center z-10 pt-2 border-t border-white/[0.06]">
+        <div class="font-mono-code text-[11px] font-semibold tracking-[0.2em] text-slate-400">LEVEL 08</div>
+        <h2 class="font-mythic text-sm font-bold tracking-[0.12em] text-rose-300 mt-0.5 uppercase">Crimson Mythic</h2>
+        <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-rose-500/10 border border-rose-500/30 font-mono-code text-[10px] font-semibold text-rose-300">
+          180 DAYS
+        </span>
+      </div>
+    </article>
+
+    <!-- ==================== LEVEL 09: ASTRAL TRANSCENDENT ==================== -->
+    <article
+      class="crest-card group rounded-2xl p-5 flex flex-col items-center justify-between overflow-hidden"
+      style="--card-border: rgba(6, 182, 212, 0.36); --card-border-hover: rgba(103, 232, 249, 0.80); --card-glow: rgba(6, 182, 212, 0.52);"
+    >
+      <svg class="absolute top-2.5 left-2.5 w-6 h-6 opacity-45 pointer-events-none" viewBox="0 0 24 24" fill="none">
+        <path d="M1 10V3C1 1.89543 1.89543 1 3 1H10" stroke="#22d3ee" stroke-width="1.2"/>
+      </svg>
+      <svg class="absolute top-2.5 right-2.5 w-6 h-6 opacity-45 pointer-events-none" viewBox="0 0 24 24" fill="none">
+        <path d="M23 10V3C23 1.89543 22.1046 1 21 1H14" stroke="#22d3ee" stroke-width="1.2"/>
+      </svg>
+
+      <div class="w-full flex items-center justify-between z-10">
+        <span class="font-mono-code text-[10px] font-semibold tracking-widest text-cyan-300 uppercase">TIER IX</span>
+        <button
+          type="button"
+          onclick="copyCrestSvg(this)"
+          title="Copy standalone SVG"
+          class="opacity-70 sm:opacity-0 group-hover:opacity-100 focus:opacity-100 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/[0.06] hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-400/40 text-[10px] font-mono-code text-slate-300 hover:text-cyan-200 transition-all cursor-pointer"
+        >
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>SVG</span>
+        </button>
+      </div>
+
+      <div class="relative w-44 h-44 my-2 flex items-center justify-center">
+        <div class="emblem-aura"></div>
+        <svg class="crest-svg w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lvl9Prism" x1="25" y1="25" x2="175" y2="175" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#cffafe"/>
+              <stop offset="35%" stop-color="#06b6d4"/>
+              <stop offset="70%" stop-color="#8b5cf6"/>
+              <stop offset="100%" stop-color="#ec4899"/>
+            </linearGradient>
+            <linearGradient id="lvl9Core" x1="60" y1="60" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="45%" stop-color="#67e8f9"/>
+              <stop offset="100%" stop-color="#a855f7"/>
+            </linearGradient>
+          </defs>
+          <!-- Outer Celestial Astrolabe Rings -->
+          <circle cx="100" cy="100" r="82" stroke="url(#lvl9Prism)" stroke-width="1.3" stroke-dasharray="10 4 2 4"/>
+          <circle cx="100" cy="100" r="70" stroke="#a5f3fc" stroke-opacity="0.45" stroke-width="1"/>
+          <!-- Starlight Cardinal Rays -->
+          <polygon points="100,8 106,68 100,100 94,68" fill="url(#lvl9Prism)"/>
+          <polygon points="100,192 106,132 100,100 94,132" fill="url(#lvl9Prism)"/>
+          <polygon points="8,100 68,94 100,100 68,106" fill="url(#lvl9Prism)"/>
+          <polygon points="192,100 132,94 100,100 132,106" fill="url(#lvl9Prism)"/>
+          <!-- Intersecting Sacred Squares (Octagram) -->
+          <rect x="52" y="52" width="96" height="96" fill="#070d19" fill-opacity="0.88" stroke="url(#lvl9Prism)" stroke-width="2.5"/>
+          <rect x="52" y="52" width="96" height="96" transform="rotate(45 100 100)" fill="#070d19" fill-opacity="0.72" stroke="#c084fc" stroke-width="2"/>
+          <!-- Crystalline Halo & Core -->
+          <circle cx="100" cy="100" r="34" fill="#050811" stroke="url(#lvl9Prism)" stroke-width="2.5"/>
+          <polygon points="100,72 124,100 100,128 76,100" fill="url(#lvl9Core)"/>
+          <polygon points="100,72 100,128 76,100" fill="#ffffff" fill-opacity="0.55"/>
+          <!-- Astral Constellation Dots -->
+          <circle cx="100" cy="18" r="3" fill="#ffffff"/>
+          <circle cx="182" cy="100" r="3" fill="#ffffff"/>
+          <circle cx="100" cy="182" r="3" fill="#ffffff"/>
+          <circle cx="18" cy="100" r="3" fill="#ffffff"/>
+        </svg>
+      </div>
+
+      <div class="w-full text-center z-10 pt-2 border-t border-white/[0.06]">
+        <div class="font-mono-code text-[11px] font-semibold tracking-[0.2em] text-slate-400">LEVEL 09</div>
+        <h2 class="font-mythic text-sm font-bold tracking-[0.12em] text-cyan-200 mt-0.5 uppercase">Astral Transcendent</h2>
+        <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-400/35 font-mono-code text-[10px] font-semibold text-cyan-200">
+          270 DAYS
+        </span>
+      </div>
+    </article>
+
+    <!-- ==================== LEVEL 10: ETERNAL APEX ==================== -->
+    <article
+      class="crest-card group rounded-2xl p-5 flex flex-col items-center justify-between overflow-hidden"
+      style="--card-border: rgba(251, 191, 36, 0.48); --card-border-hover: rgba(254, 240, 138, 0.92); --card-glow: rgba(251, 191, 36, 0.62);"
+    >
+      <!-- Ornate Double Corner Filigree for Level 10 -->
+      <svg class="absolute top-2.5 left-2.5 w-7 h-7 opacity-75 pointer-events-none" viewBox="0 0 28 28" fill="none">
+        <path d="M1 14V4C1 2.34315 2.34315 1 4 1H14" stroke="#fbbf24" stroke-width="1.5"/>
+        <circle cx="5" cy="5" r="1.5" fill="#fef08a"/>
+      </svg>
+      <svg class="absolute top-2.5 right-2.5 w-7 h-7 opacity-75 pointer-events-none" viewBox="0 0 28 28" fill="none">
+        <path d="M27 14V4C27 2.34315 25.6569 1 24 1H14" stroke="#fbbf24" stroke-width="1.5"/>
+        <circle cx="23" cy="5" r="1.5" fill="#fef08a"/>
+      </svg>
+
+      <div class="w-full flex items-center justify-between z-10">
+        <span class="font-mono-code text-[10px] font-bold tracking-widest text-amber-300 uppercase">TIER X • MAX</span>
+        <button
+          type="button"
+          onclick="copyCrestSvg(this)"
+          title="Copy standalone SVG"
+          class="opacity-70 sm:opacity-0 group-hover:opacity-100 focus:opacity-100 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-amber-500/15 hover:bg-amber-400/25 border border-amber-400/35 hover:border-amber-300 text-[10px] font-mono-code text-amber-200 hover:text-white transition-all cursor-pointer"
+        >
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>SVG</span>
+        </button>
+      </div>
+
+      <div class="relative w-44 h-44 my-2 flex items-center justify-center">
+        <div class="emblem-aura"></div>
+        <svg class="crest-svg w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lvl10Imperial" x1="20" y1="15" x2="180" y2="185" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="28%" stop-color="#fde047"/>
+              <stop offset="65%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#92400e"/>
+            </linearGradient>
+            <linearGradient id="lvl10Diamond" x1="70" y1="65" x2="130" y2="145" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="35%" stop-color="#bae6fd"/>
+              <stop offset="70%" stop-color="#fde047"/>
+              <stop offset="100%" stop-color="#f472b6"/>
+            </linearGradient>
+          </defs>
+          <!-- Sacred Geometry Halo -->
+          <circle cx="100" cy="102" r="76" stroke="url(#lvl10Imperial)" stroke-width="1.5" stroke-dasharray="6 3 1.5 3"/>
+          <circle cx="100" cy="102" r="66" stroke="#fef9c3" stroke-opacity="0.4" stroke-width="1"/>
+          <!-- Full Multi-Tiered Seraphic Wings -->
+          <path d="M56 76 L8 42 L24 80 L6 96 L32 112 L16 128 L58 130 Z" fill="url(#lvl10Imperial)"/>
+          <path d="M58 92 L22 72 L34 98 L20 112 L58 118 Z" fill="#ffffff" fill-opacity="0.35"/>
+          <path d="M144 76 L192 42 L176 80 L194 96 L168 112 L184 128 L142 130 Z" fill="url(#lvl10Imperial)"/>
+          <path d="M142 92 L178 72 L166 98 L180 112 L142 118 Z" fill="#ffffff" fill-opacity="0.35"/>
+          <!-- Sovereign Imperial Crown + Apex Star -->
+          <polygon points="100,4 103,11 110,12 103,14 100,21 97,14 90,12 97,11" fill="#ffffff"/>
+          <path d="M72 48 L78 24 L90 38 L100 18 L110 38 L122 24 L128 48 Z" fill="url(#lvl10Imperial)" stroke="#ffffff" stroke-width="1"/>
+          <!-- Obsidian & Imperial Gold Grand Shield -->
+          <path d="M100 44 L150 66 L142 136 L100 174 L58 136 L50 66 Z" fill="#0d0b14" stroke="url(#lvl10Imperial)" stroke-width="4.2" stroke-linejoin="round"/>
+          <path d="M100 53 L141 72 L134 131 L100 163 L66 131 L59 72 Z" fill="none" stroke="#fef08a" stroke-opacity="0.6" stroke-width="1.2"/>
+          <!-- Radiant Prismatic Diamond Core -->
+          <polygon points="100,66 130,104 100,146 70,104" fill="url(#lvl10Diamond)" stroke="#ffffff" stroke-width="1.6"/>
+          <!-- Internal Diamond Facets -->
+          <polygon points="100,66 115,104 100,146 85,104" fill="#ffffff" fill-opacity="0.35"/>
+          <polygon points="100,66 100,146 70,104" fill="#ffffff" fill-opacity="0.25"/>
+          <line x1="70" y1="104" x2="130" y2="104" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1"/>
+          <!-- Laurel Base Pedestal -->
+          <path d="M72 164 Q100 184 128 164" stroke="url(#lvl10Imperial)" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="92,174 100,166 108,174 100,184" fill="url(#lvl10Imperial)" stroke="#ffffff" stroke-width="0.8"/>
+        </svg>
+      </div>
+
+      <div class="w-full text-center z-10 pt-2 border-t border-amber-400/20">
+        <div class="font-mono-code text-[11px] font-bold tracking-[0.2em] text-amber-300">LEVEL 10</div>
+        <h2 class="font-mythic text-sm font-extrabold tracking-[0.12em] bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-300 bg-clip-text text-transparent mt-0.5 uppercase">
+          Eternal Apex
+        </h2>
+        <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-300/45 font-mono-code text-[10px] font-bold text-amber-200">
+          365 DAYS
+        </span>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Subtle Copy Confirmation Toast -->
+  <div
+    id="copyToast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900/95 border border-amber-400/40 text-xs font-mono-code text-amber-200 shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2"
+  >
+    Copied standalone SVG to clipboard!
+  </div>
+
+  <script>
+    /**
+     * Copies the standalone <svg class="crest-svg"> markup from the clicked card
+     * so you can paste any individual level trophy/crest straight into your app.
+     */
+    function copyCrestSvg(buttonEl) {
+      const card = buttonEl.closest(".crest-card");
+      const svgEl = card ? card.querySelector("svg.crest-svg") : null;
+      if (!svgEl) return;
+
+      const svgMarkup = svgEl.outerHTML;
+      const tempTextarea = document.createElement("textarea");
+      tempTextarea.value = svgMarkup;
+      tempTextarea.style.position = "fixed";
+      tempTextarea.style.opacity = "0";
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+
+      try {
+        document.execCommand("copy");
+        const labelSpan = buttonEl.querySelector("span");
+        const originalText = labelSpan.textContent;
+        labelSpan.textContent = "COPIED";
+        showToast();
+        setTimeout(() => {
+          labelSpan.textContent = originalText;
+        }, 1600);
+      } catch (err) {
+        console.error("Copy failed:", err);
+      } finally {
+        document.body.removeChild(tempTextarea);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast() {
+      const toast = document.getElementById("copyToast");
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 1800);
+    }
+  </script>
+</body>
+</html>

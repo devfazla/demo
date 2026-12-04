@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legendary Streak Vault — 10-Tier Wing &amp; Star Insignia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #05070b;
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -8%, rgba(251, 191, 36, 0.08), transparent 70%),
+        radial-gradient(ellipse 60% 50% at 85% 95%, rgba(56, 189, 248, 0.05), transparent 65%),
+        linear-gradient(180deg, #05070b 0%, #070a10 100%);
+    }
+
+    .font-mythic {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Subtle architectural grid overlay */
+    .vault-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 92%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 92%);
+    }
+
+    /* Collector Card Styling */
+    .insignia-card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(15, 19, 29, 0.88) 0%, rgba(8, 10, 16, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow:
+        0 18px 40px -15px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .insignia-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--card-border);
+      box-shadow:
+        0 26px 50px -14px rgba(0, 0, 0, 0.9),
+        0 0 36px -12px var(--card-glow),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .insignia-card:hover .crest-stage {
+      transform: scale(1.045);
+    }
+
+    .crest-stage {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Subtle floating glint particles */
+    @keyframes glintFloat {
+      0%, 100% { opacity: 0.15; transform: translateY(0px) scale(0.9); }
+      50% { opacity: 0.75; transform: translateY(-4px) scale(1.15); }
+    }
+
+    .glint-dot {
+      animation: glintFloat var(--dur, 4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Toast transition */
+    #copyToast {
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-amber-400/25 selection:text-amber-100">
+
+  <!-- Ambient Architectural Grid -->
+  <div class="vault-grid fixed inset-0 pointer-events-none z-0"></div>
+
+  <!-- Main Gallery Wrapper -->
+  <main class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14">
+
+    <!-- Minimalist Museum Header -->
+    <header class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+      <div class="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-white/[0.03] border border-white/[0.08] mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
+        <span class="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-slate-300">
+          Horological &amp; Celestial Insignia Series
+        </span>
+      </div>
+
+      <h1 class="font-mythic text-2xl sm:text-4xl font-bold tracking-[0.12em] uppercase text-white">
+        Legendary Streak Crests
+      </h1>
+
+      <p class="mt-2.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
+        Ten precision-engineered Wing &amp; Star emblems with recessed obsidian core medallions and adaptive milestone typography.
+      </p>
+    </header>
+
+    <!-- 10-TIER SHOWCASE GRID (5 cols desktop, 2 cols tablet, 1 col mobile) -->
+    <section
+      id="crestGrid"
+      aria-label="10 Legendary Streak SVG Crests"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 sm:gap-6"
+    >
+      <!-- Cards injected cleanly via JavaScript -->
+    </section>
+
+  </main>
+
+  <!-- Floating Copy Confirmation Toast -->
+  <div
+    id="copyToast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#0f1420]/95 border border-amber-400/40 text-xs font-medium text-white shadow-[0_12px_32px_rgba(0,0,0,0.85)] backdrop-blur-xl"
+  >
+    <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M4.5 10.5l3.5 3.5 7.5-8" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span id="copyToastText">Standalone SVG copied to clipboard</span>
+  </div>
+
+  <script>
+    /**
+     * Format large streak numbers cleanly so multi-year and 6+ digit milestones
+     * stay compact, legible, and balanced inside the obsidian core medallion.
+     */
+    function formatDayCount(days) {
+      const n = Math.max(0, Math.floor(Number(days) || 0));
+      if (n >= 1_000_000) {
+        const m = n / 1_000_000;
+        return (m >= 10 ? Math.round(m) : m.toFixed(1).replace(/\.0$/, "")) + "M+";
+      }
+      if (n >= 100_000) {
+        const k = Math.round(n / 1_000);
+        return k + "K";
+      }
+      return n.toLocaleString("en-US");
+    }
+
+    /**
+     * Dynamically scale SVG font size and letter spacing based on character count
+     * to guarantee generous breathing room inside the circular inner bezel (r = 31).
+     */
+    function getBadgeTypography(formattedText) {
+      const len = String(formattedText).length;
+      if (len === 1) return { fontSize: 24, letterSpacing: "0.02em", yOffset: 118 };
+      if (len === 2) return { fontSize: 22, letterSpacing: "0.01em", yOffset: 118 };
+      if (len === 3) return { fontSize: 18.5, letterSpacing: "0em", yOffset: 117 };
+      if (len === 4) return { fontSize: 16, letterSpacing: "-0.02em", yOffset: 116.5 };
+      if (len === 5) return { fontSize: 14, letterSpacing: "-0.03em", yOffset: 116 };
+      return { fontSize: 12, letterSpacing: "-0.04em", yOffset: 115.5 };
+    }
+
+    /**
+     * 10 Legendary Tiers — Wing & Star Architectural Specifications
+     */
+    const CREST_TIERS = [
+      {
+        level: 1,
+        code: "LEVEL 01",
+        title: "Ember Spark",
+        days: 1,
+        palette: {
+          light: "#fde68a",
+          mid: "#d97706",
+          dark: "#78350f",
+          accent: "#fbbf24",
+          glow: "rgba(217, 119, 6, 0.38)",
+          border: "rgba(245, 158, 11, 0.42)"
+        }
+      },
+      {
+        level: 2,
+        code: "LEVEL 02",
+        title: "Bronze Vanguard",
+        days: 7,
+        palette: {
+          light: "#fed7aa",
+          mid: "#c26d38",
+          dark: "#6c3416",
+          accent: "#fdba74",
+          glow: "rgba(194, 109, 56, 0.40)",
+          border: "rgba(217, 119, 6, 0.45)"
+        }
+      },
+      {
+        level: 3,
+        code: "LEVEL 03",
+        title: "Silver Sentinel",
+        days: 30,
+        palette: {
+          light: "#ffffff",
+          mid: "#94a3b8",
+          dark: "#334155",
+          accent: "#e2e8f0",
+          glow: "rgba(148, 163, 184, 0.40)",
+          border: "rgba(203, 213, 225, 0.45)"
+        }
+      },
+      {
+        level: 4,
+        code: "LEVEL 04",
+        title: "Emerald Warden",
+        days: 90,
+        palette: {
+          light: "#a7f3d0",
+          mid: "#10b981",
+          dark: "#065f46",
+          accent: "#fde68a",
+          glow: "rgba(16, 185, 129, 0.42)",
+          border: "rgba(52, 211, 153, 0.45)"
+        }
+      },
+      {
+        level: 5,
+        code: "LEVEL 05",
+        title: "Azure Tempest",
+        days: 180,
+        palette: {
+          light: "#bae6fd",
+          mid: "#0284c7",
+          dark: "#1e3a8a",
+          accent: "#e0f2fe",
+          glow: "rgba(14, 165, 233, 0.45)",
+          border: "rgba(56, 189, 248, 0.48)"
+        }
+      },
+      {
+        level: 6,
+        code: "LEVEL 06",
+        title: "Amethyst Sovereign",
+        days: 365,
+        palette: {
+          light: "#f3e8ff",
+          mid: "#9333ea",
+          dark: "#4c1d95",
+          accent: "#fbcfe8",
+          glow: "rgba(168, 85, 247, 0.46)",
+          border: "rgba(192, 132, 252, 0.50)"
+        }
+      },
+      {
+        level: 7,
+        code: "LEVEL 07",
+        title: "Solar Paragon",
+        days: 730,
+        palette: {
+          light: "#fef9c3",
+          mid: "#eab308",
+          dark: "#854d0e",
+          accent: "#ffffff",
+          glow: "rgba(234, 179, 8, 0.50)",
+          border: "rgba(250, 204, 21, 0.55)"
+        }
+      },
+      {
+        level: 8,
+        code: "LEVEL 08",
+        title: "Crimson Mythic",
+        days: 1500,
+        palette: {
+          light: "#ffe4e6",
+          mid: "#e11d48",
+          dark: "#881337",
+          accent: "#fde047",
+          glow: "rgba(225, 29, 72, 0.52)",
+          border: "rgba(251, 113, 133, 0.55)"
+        }
+      },
+      {
+        level: 9,
+        code: "LEVEL 09",
+        title: "Astral Transcendent",
+        days: 3650,
+        palette: {
+          light: "#cffafe",
+          mid: "#06b6d4",
+          dark: "#1e1b4b",
+          accent: "#fef08a",
+          glow: "rgba(34, 211, 238, 0.55)",
+          border: "rgba(103, 232, 249, 0.60)"
+        }
+      },
+      {
+        level: 10,
+        code: "LEVEL 10",
+        title: "Eternal Apex",
+        days: 10000,
+        palette: {
+          light: "#ffffff",
+          mid: "#f59e0b",
+          dark: "#78350f",
+          accent: "#fef08a",
+          glow: "rgba(251, 191, 36, 0.62)",
+          border: "rgba(253, 224, 71, 0.72)"
+        }
+      }
+    ];
+
+    /**
+     * Helper to build symmetric left + right wing blades from polygon point arrays
+     * defined on the left half (mirrored automatically across x = 120).
+     */
+    function buildSymmetricWingBlades(leftPolygons, gradId, accentColor, strokeOpacity = 0.45) {
+      return leftPolygons.map((poly, idx) => {
+        const rightPoints = poly.points
+          .map(([x, y]) => `${(240 - x).toFixed(1)},${y.toFixed(1)}`)
+          .join(" ");
+        const leftPoints = poly.points
+          .map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`)
+          .join(" ");
+
+        const fill = poly.useAccent ? accentColor : `url(#${gradId})`;
+        const fillOpacity = poly.opacity ?? (idx % 2 === 0 ? 0.92 : 0.68);
+
+        return `
+          <polygon points="${leftPoints}" fill="${fill}" fill-opacity="${fillOpacity}" stroke="${accentColor}" stroke-width="0.65" stroke-opacity="${strokeOpacity}" stroke-linejoin="round" />
+          <polygon points="${rightPoints}" fill="${fill}" fill-opacity="${fillOpacity}" stroke="${accentColor}" stroke-width="0.65" stroke-opacity="${strokeOpacity}" stroke-linejoin="round" />
+        `;
+      }).join("");
+    }
+
+    /**
+     * Helper to generate a precision architectural compass/celestial star
+     * with alternating cardinal & ordinal facets for authentic metallic bevels.
+     */
+    function buildFacetedStar(pointsCount, outerR, innerR, secondaryR, gradId, accentColor) {
+      const cx = 120, cy = 120;
+      let facets = "";
+      const step = (Math.PI * 2) / pointsCount;
+
+      for (let i = 0; i < pointsCount; i++) {
+        const angle = -Math.PI / 2 + i * step;
+        const isMajor = pointsCount <= 6 || i % 2 === 0;
+        const rTip = isMajor ? outerR : secondaryR;
+
+        const tipX = cx + Math.cos(angle) * rTip;
+        const tipY = cy + Math.sin(angle) * rTip;
+
+        const leftAngle = angle - step / 2;
+        const rightAngle = angle + step / 2;
+
+        const lX = cx + Math.cos(leftAngle) * innerR;
+        const lY = cy + Math.sin(leftAngle) * innerR;
+        const rX = cx + Math.cos(rightAngle) * innerR;
+        const rY = cy + Math.sin(rightAngle) * innerR;
+
+        // Two beveled triangular halves per star point (lit facet + shaded facet)
+        facets += `
+          <polygon points="${cx},${cy} ${lX.toFixed(1)},${lY.toFixed(1)} ${tipX.toFixed(1)},${tipY.toFixed(1)}"
+            fill="${accentColor}" fill-opacity="${isMajor ? '0.95' : '0.78'}" />
+          <polygon points="${cx},${cy} ${tipX.toFixed(1)},${tipY.toFixed(1)} ${rX.toFixed(1)},${rY.toFixed(1)}"
+            fill="url(#${gradId})" fill-opacity="${isMajor ? '0.92' : '0.72'}" />
+        `;
+      }
+      return facets;
+    }
+
+    /**
+     * Recessed Dark-Obsidian Core Medallion (Present in all 10 Levels)
+     * Houses the formatted dayCount + micro "DAY"/"DAYS" label with razor-sharp contrast.
+     */
+    function renderCoreMedallion(tier, gradId) {
+      const formatted = formatDayCount(tier.days);
+      const typo = getBadgeTypography(formatted);
+      const unitText = tier.days === 1 ? "DAY" : "DAYS";
+
+      return `
+        <!-- Recessed Obsidian Core Medallion -->
+        <g id="core-medallion-lvl-${tier.level}">
+          <!-- Outer Metallic Bezel Ring -->
+          <circle cx="120" cy="120" r="36.5" fill="#05070b" stroke="url(#${gradId})" stroke-width="2.4" />
+          <!-- Inner Precision Hairline Ring -->
+          <circle cx="120" cy="120" r="32" fill="#06080e" stroke="${tier.palette.accent}" stroke-width="0.75" stroke-opacity="0.55" />
+          <!-- Subtle Top Glass Sheen Arc -->
+          <path d="M 94 106 A 30 30 0 0 1 146 106" fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity="0.22" stroke-linecap="round" />
+          <!-- Micro Cardinal Diamond Ticks on Inner Bezel -->
+          <polygon points="120,86.2 121.6,88 120,89.8 118.4,88" fill="${tier.palette.accent}" />
+          <polygon points="120,150.2 121.6,152 120,153.8 118.4,152" fill="${tier.palette.accent}" />
+          <!-- Tabular Day Count -->
+          <text
+            x="120"
+            y="${typo.yOffset}"
+            text-anchor="middle"
+            fill="#ffffff"
+            font-family="'JetBrains Mono', monospace"
+            font-weight="700"
+            font-size="${typo.fontSize}"
+            letter-spacing="${typo.letterSpacing}"
+          >${formatted}</text>
+          <!-- Micro Unit Label -->
+          <text
+            x="120"
+            y="133.5"
+            text-anchor="middle"
+            fill="${tier.palette.accent}"
+            fill-opacity="0.88"
+            font-family="'Plus Jakarta Sans', sans-serif"
+            font-weight="700"
+            font-size="6.8"
+            letter-spacing="0.24em"
+          >${unitText}</text>
+        </g>
+      `;
+    }
+
+    /**
+     * Generates a complete, standalone, clean SVG string for each of the 10 Levels.
+     */
+    function generateCrestSVG(tier) {
+      const gradId = `metalGrad_${tier.level}`;
+      const haloId = `ambientHalo_${tier.level}`;
+      const p = tier.palette;
+      let wingsAndStarLayer = "";
+
+      switch (tier.level) {
+        case 1:
+          // LEVEL 01: Minimalist 4-Point North Star + Sleek Micro-Pinion Wings
+          wingsAndStarLayer = `
+            ${buildSymmetricWingBlades([
+              { points: [[86, 114], [44, 102], [58, 120], [86, 124]], opacity: 0.85 },
+              { points: [[84, 125], [56, 126], [68, 134], [88, 130]], opacity: 0.55, useAccent: true }
+            ], gradId, p.accent)}
+            ${buildFacetedStar(4, 66, 22, 66, gradId, p.accent)}
+          `;
+          break;
+
+        case 2:
+          // LEVEL 02: Brushed Bronze 4-Point Compass Star + Swept-Back Angular Chevron Wings
+          wingsAndStarLayer = `
+            ${buildSymmetricWingBlades([
+              { points: [[86, 110], [32, 92], [48, 115], [84, 121]], opacity: 0.9 },
+              { points: [[84, 122], [44, 120], [58, 134], [87, 131]], opacity: 0.72, useAccent: true }
+            ], gradId, p.accent)}
+            ${buildFacetedStar(4, 74, 24, 74, gradId, p.accent)}
+            <circle cx="120" cy="120" r="46" fill="none" stroke="${p.accent}" stroke-width="0.7" stroke-opacity="0.35" />
+          `;
+          break;
+
+        case 3:
+          // LEVEL 03: Sterling Silver 6-Point Star Burst + Sharp Dual-Blade Aerodynamic Wings
+          wingsAndStarLayer = `
+            ${buildSymmetricWingBlades([
+              { points: [[86, 108], [24, 84], [42, 110], [83, 119]], opacity: 0.94 },
+              { points: [[83, 120], [36, 116], [52, 132], [86, 130]], opacity: 0.78, useAccent: true },
+              { points: [[88, 131], [54, 136], [68, 145], [91, 138]], opacity: 0.55 }
+            ], gradId, p.accent)}
+            ${buildFacetedStar(6, 76, 25, 76, gradId, p.accent)}
+          `;
+          break;
+
+        case 4:
+          // LEVEL 04: Emerald & Champagne-Gold 8-Point Mariner Star + Double-Tiered Wings + Star-Tip Diamonds
+          wingsAndStarLayer = `
+            ${buildSymmetricWingBlades([
+              { points: [[86, 106], [18, 76], [38, 106], [82, 117]], opacity: 0.95 },
+              { points: [[82, 118], [28, 111], [46, 129], [85, 128]], opacity: 0.80, useAccent: true },
+              { points: [[86, 129], [44, 133], [60, 145], [90, 138]], opacity: 0.62 }
+            ], gradId, p.accent)}
+            ${buildFacetedStar(8, 80, 26, 58, gradId, p.accent)}
+            <!-- Cardinal Star-Tip Diamonds -->
+            <polygon points="120,31 123,35 120,39 117,35" fill="${p.accent}" />
+            <polygon points="120,201 123,205 120,209 117,205" fill="${p.accent}" />
+          `;
+          break;
+
+        case 5:
+          // LEVEL 05: Cobalt-Sapphire & Platinum Celestial Star + Orbital Star-Ring + Triple-Feather Falcon Wings
+          wingsAndStarLayer = `
+            <circle cx="120" cy="120" r="64" fill="none" stroke="${p.accent}" stroke-width="0.9" stroke-opacity="0.4" stroke-dasharray="3 4" />
+            ${buildSymmetricWingBlades([
+              { points: [[86, 104], [14, 68], [34, 102], [81, 115]], opacity: 0.96 },
+              { points: [[81, 116], [22, 105], [42, 125], [84, 126]], opacity: 0.82, useAccent: true },
+              { points: [[85, 127], [36, 129], [54, 143], [88, 136]], opacity: 0.68 },
+              { points: [[90, 137], [56, 146], [70, 155], [94, 144]], opacity: 0.50, useAccent: true }
+            ], gradId, p.accent)}
+            ${buildFacetedStar(8, 84, 27, 62, gradId, p.accent)}
+          `;
+          break;
+
+        case 6:
+          // LEVEL 06: Royal Violet & Rose-Gold 8-Point Astral Star + Minimalist Crown Spire + Sculpted Arched Wings
+          wingsAndStarLayer = `
+            <!-- Minimalist Crown Spire -->
+            <path d="M 105 56 L 111 40 L 120 48 L 129 40 L 135 56 Z" fill="url(#${gradId})" stroke="${p.accent}" stroke-width="0.8" />
+            <polygon points="120,28 122.5,33 120,38 117.5,33" fill="${p.accent}" />
+            ${buildSymmetricWingBlades([
+              { points: [[88, 100], [16, 58], [32, 95], [81, 112]], opacity: 0.96 },
+              { points: [[81, 113], [18, 98], [38, 120], [83, 124]], opacity: 0.84, useAccent: true },
+              { points: [[84, 125], [30, 124], [48, 140], [87, 135]], opacity: 0.72 },
+              { points: [[89, 136], [48, 143], [64, 154], [93, 144]], opacity: 0.56, useAccent: true }
+            ], gradId, p.accent)}
+            ${buildFacetedStar(8, 86, 28, 66, gradId, p.accent)}
+          `;
+          break;
+
+        case 7:
+          // LEVEL 07: Burnished 24k Gold 12-Point Solar Star + Sweeping Phoenix Wings + Geometric Feather Blades
+          wingsAndStarLayer = `
+            <circle cx="120" cy="120" r="72" fill="none" stroke="url(#${gradId})" stroke-width="1.1" stroke-opacity="0.45" />
+            ${buildSymmetricWingBlades([
+              { points: [[90, 96], [14, 48], [30, 88], [80, 109]], opacity: 0.98 },
+              { points: [[80, 110], [12, 88], [32, 114], [82, 121]], opacity: 0.86, useAccent: true },
+              { points: [[83, 122], [22, 118], [42, 136], [86, 132]], opacity: 0.76 },
+              { points: [[87, 133], [38, 138], [56, 152], [91, 142]], opacity: 0.64, useAccent: true },
+              { points: [[93, 143], [58, 155], [74, 165], [97, 150]], opacity: 0.48 }
+            ], gradId, p.accent)}
+            ${buildFacetedStar(12, 88, 28, 68, gradId, p.accent)}
+          `;
+          break;
+
+        case 8:
+          // LEVEL 08: Obsidian & Crimson-Gold 8-Point Imperial Star + Four-Layered Valkyrie Wings + Precision Halo Arc
+          wingsAndStarLayer = `
+            <!-- Precision Top Halo Arc -->
+            <path d="M 74 62 A 64 64 0 0 1 166 62" fill="none" stroke="${p.accent}" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M 82 68 A 54 54 0 0 1 158 68" fill="none" stroke="url(#${gradId})" stroke-width="0.9" stroke-dasharray="3 3" />
+            ${buildSymmetricWingBlades([
+              { points: [[92, 92], [18, 40], [32, 82], [80, 106]], opacity: 0.98 },
+              { points: [[80, 107], [10, 78], [28, 108], [81, 118]], opacity: 0.88, useAccent: true },
+              { points: [[82, 119], [16, 110], [36, 131], [85, 130]], opacity: 0.78 },
+              { points: [[86, 131], [28, 133], [48, 149], [90, 140]], opacity: 0.68, useAccent: true },
+              { points: [[92, 141], [48, 152], [66, 164], [96, 149]], opacity: 0.54 }
+            ], gradId, p.accent)}
+            ${buildFacetedStar(8, 92, 29, 72, gradId, p.accent)}
+          `;
+          break;
+
+        case 9:
+          // LEVEL 09: Iridescent Cyan-Gold 12-Point Celestial Compass Star + Dual Orbital Rings + Micro-Stars + Double-Tier Angel Wings
+          wingsAndStarLayer = `
+            <!-- Dual Orbital Rings -->
+            <circle cx="120" cy="120" r="82" fill="none" stroke="${p.accent}" stroke-width="0.85" stroke-opacity="0.45" />
+            <circle cx="120" cy="120" r="74" fill="none" stroke="url(#${gradId})" stroke-width="1.2" stroke-opacity="0.55" stroke-dasharray="6 4" />
+            <!-- Floating Micro-Stars -->
+            <polygon points="120,20 122,25 127,27 122,29 120,34 118,29 113,27 118,25" fill="${p.accent}" />
+            <polygon points="56,36 57.5,39.5 61,41 57.5,42.5 56,46 54.5,42.5 51,41 54.5,39.5" fill="${p.accent}" />
+            <polygon points="184,36 185.5,39.5 189,41 185.5,42.5 184,46 182.5,42.5 179,41 182.5,39.5" fill="${p.accent}" />
+            ${buildSymmetricWingBlades([
+              { points: [[94, 88], [16, 32], [30, 76], [80, 103]], opacity: 0.98 },
+              { points: [[80, 104], [8, 70], [26, 102], [81, 116]], opacity: 0.90, useAccent: true },
+              { points: [[82, 117], [12, 104], [32, 127], [84, 128]], opacity: 0.80 },
+              { points: [[85, 129], [22, 128], [42, 146], [89, 139]], opacity: 0.70, useAccent: true },
+              { points: [[91, 140], [40, 148], [60, 162], [95, 148]], opacity: 0.58 },
+              { points: [[97, 149], [62, 165], [78, 174], [101, 155]], opacity: 0.44, useAccent: true }
+            ], gradId, p.accent)}
+            ${buildFacetedStar(12, 92, 29, 72, gradId, p.accent)}
+          `;
+          break;
+
+        case 10:
+          // LEVEL 10: Masterpiece Prismatic-Gold & Platinum 16-Point Radiant Supernova Star + 3-Point Celestial Diadem + Grand 6-Wing Seraphic Pinions
+          wingsAndStarLayer = `
+            <!-- Celestial Halo & Outer Precision Ring -->
+            <circle cx="120" cy="120" r="92" fill="none" stroke="url(#${gradId})" stroke-width="0.9" stroke-opacity="0.45" stroke-dasharray="2 4" />
+            <circle cx="120" cy="120" r="82" fill="none" stroke="${p.accent}" stroke-width="1.1" stroke-opacity="0.55" />
+            <!-- 3-Point Celestial Star Diadem -->
+            <path d="M 96 48 L 104 28 L 113 40 L 120 18 L 127 40 L 136 28 L 144 48 Z" fill="url(#${gradId})" stroke="#ffffff" stroke-width="0.85" stroke-linejoin="round" />
+            <polygon points="120,7 122.2,12 127,13.5 122.2,15 120,20 117.8,15 113,13.5 117.8,12" fill="#ffffff" />
+            <!-- Grand 6-Wing Seraphic Pinions (Upper Ascendant, Mid Sweeping, Lower V-Plumes) -->
+            ${buildSymmetricWingBlades([
+              { points: [[96, 84], [20, 22], [34, 68], [82, 99]], opacity: 1.0, useAccent: true },
+              { points: [[82, 100], [8, 56], [26, 92], [80, 112]], opacity: 0.95 },
+              { points: [[80, 113], [6, 94], [26, 119], [82, 124]], opacity: 0.88, useAccent: true },
+              { points: [[83, 125], [14, 122], [34, 141], [86, 135]], opacity: 0.80 },
+              { points: [[88, 136], [28, 144], [48, 159], [92, 145]], opacity: 0.70, useAccent: true },
+              { points: [[94, 146], [52, 164], [72, 176], [100, 154]], opacity: 0.58 }
+            ], gradId, p.accent, 0.6)}
+            <!-- 16-Point Radiant Supernova Star -->
+            ${buildFacetedStar(16, 94, 30, 74, gradId, p.accent)}
+            <!-- Bottom Laurel Apex Star -->
+            <polygon points="120,214 123,220 129,222 123,224 120,230 117,224 111,222 117,220" fill="${p.accent}" />
+          `;
+          break;
+      }
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <defs>
+    <linearGradient id="${gradId}" x1="25" y1="20" x2="215" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="${p.light}" />
+      <stop offset="50%" stop-color="${p.mid}" />
+      <stop offset="100%" stop-color="${p.dark}" />
+    </linearGradient>
+    <radialGradient id="${haloId}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="${p.mid}" stop-opacity="0.32" />
+      <stop offset="65%" stop-color="${p.dark}" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="transparent" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Subtle Radial Ambient Backlight -->
+  <circle cx="120" cy="120" r="102" fill="url(#${haloId})" />
+
+  <!-- Architectural Wing & Star Geometry -->
+  <g id="wing-star-insignia-lvl-${tier.level}">
+    ${wingsAndStarLayer}
+  </g>
+
+  ${renderCoreMedallion(tier, gradId)}
+</svg>`;
+    }
+
+    /**
+     * Copy standalone SVG string to clipboard using document.execCommand('copy')
+     * for maximum compatibility across iFrames and modern browsers.
+     */
+    let toastTimer = null;
+    function copySvgToClipboard(svgMarkup, tierLabel) {
+      const textarea = document.createElement("textarea");
+      textarea.value = svgMarkup;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.top = "-9999px";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      let success = false;
+      try {
+        success = document.execCommand("copy");
+      } catch (err) {
+        success = false;
+      }
+      document.body.removeChild(textarea);
+
+      const toast = document.getElementById("copyToast");
+      const toastText = document.getElementById("copyToastText");
+      toastText.textContent = success
+        ? `${tierLabel} standalone SVG copied`
+        : `Unable to copy ${tierLabel} SVG`;
+
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-4");
+      }, 2200);
+    }
+
+    /**
+     * Render all 10 collector cards into the gallery grid
+     */
+    function renderGallery() {
+      const grid = document.getElementById("crestGrid");
+      grid.innerHTML = "";
+
+      CREST_TIERS.forEach((tier) => {
+        const svgMarkup = generateCrestSVG(tier);
+        const card = document.createElement("article");
+        card.className = "insignia-card group rounded-2xl p-5 flex flex-col items-center justify-between overflow-hidden";
+        card.style.setProperty("--card-glow", tier.palette.glow);
+        card.style.setProperty("--card-border", tier.palette.border);
+
+        card.innerHTML = `
+          <!-- Ambient Card Top Glow -->
+          <div
+            class="absolute -top-16 left-1/2 -translate-x-1/2 w-44 h-32 rounded-full pointer-events-none opacity-45 group-hover:opacity-80 transition-opacity duration-500"
+            style="background: radial-gradient(circle, ${tier.palette.glow} 0%, transparent 72%); filter: blur(18px);"
+          ></div>
+
+          <!-- Subtle Ambient Glint Dots -->
+          <span class="glint-dot absolute top-14 left-6 w-1 h-1 rounded-full pointer-events-none" style="background:${tier.palette.accent}; --dur:3.8s; --delay:0.2s;"></span>
+          <span class="glint-dot absolute bottom-16 right-7 w-1 h-1 rounded-full pointer-events-none" style="background:${tier.palette.light}; --dur:4.6s; --delay:1.1s;"></span>
+
+          <!-- Top Bar: LEVEL 01..10 Badge + Copy SVG Action -->
+          <div class="relative z-10 w-full flex items-center justify-between gap-2">
+            <span
+              class="font-mono-tech text-[11px] font-semibold tracking-[0.18em] px-2.5 py-1 rounded-md bg-white/[0.03] border border-white/[0.07]"
+              style="color: ${tier.palette.accent};"
+            >
+              ${tier.code}
+            </span>
+
+            <button
+              type="button"
+              class="copy-svg-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium bg-white/[0.04] hover:bg-white/[0.12] active:scale-95 border border-white/[0.08] text-slate-300 hover:text-white transition cursor-pointer"
+              title="Copy standalone ${tier.code} SVG"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copy SVG</span>
+            </button>
+          </div>
+
+          <!-- Centerpiece Wing & Star Crest -->
+          <div class="crest-stage relative z-10 w-48 h-48 sm:w-52 sm:h-52 my-3 flex items-center justify-center">
+            ${svgMarkup}
+          </div>
+
+          <!-- Bottom Tier Title & Milestone Subtitle -->
+          <div class="relative z-10 text-center w-full pt-2 border-t border-white/[0.06]">
+            <h2
+              class="font-mythic text-sm font-bold tracking-[0.16em] uppercase"
+              style="color: ${tier.palette.light};"
+            >
+              ${tier.title}
+            </h2>
+            <p class="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-slate-500 mt-1">
+              ${formatDayCount(tier.days)} ${tier.days === 1 ? "DAY" : "DAYS"} MILESTONE
+            </p>
+          </div>
+        `;
+
+        const copyBtn = card.querySelector(".copy-svg-btn");
+        copyBtn.addEventListener("click", () => {
+          copySvgToClipboard(svgMarkup, `${tier.code} (${tier.title})`);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", renderGallery);
+  </script>
+</body>
+</html>

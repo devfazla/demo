@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legendary Streak Rank Vault — 16 Divisions × 5 Stars (80 Crests)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #05060a;
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -8%, rgba(251, 191, 36, 0.08), transparent 70%),
+        radial-gradient(ellipse 60% 50% at 85% 95%, rgba(168, 85, 247, 0.06), transparent 65%),
+        linear-gradient(180deg, #05060a 0%, #070910 100%);
+    }
+
+    .font-mythic {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Subtle architectural grid overlay */
+    .vault-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 92%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 92%);
+    }
+
+    /* Collector Card Styling */
+    .insignia-card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(15, 19, 29, 0.88) 0%, rgba(8, 10, 16, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow:
+        0 18px 40px -15px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .insignia-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--card-border);
+      box-shadow:
+        0 26px 50px -14px rgba(0, 0, 0, 0.9),
+        0 0 36px -12px var(--card-glow),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .insignia-card:hover .crest-stage {
+      transform: scale(1.05);
+    }
+
+    /* Extreme Legendary Infinite Aura Card Styling (Division 16) */
+    .insignia-card.infinite-apex-card {
+      background:
+        radial-gradient(circle at 50% 44%, rgba(244, 63, 94, 0.14), rgba(168, 85, 247, 0.08) 45%, rgba(8, 10, 16, 0.97) 78%),
+        linear-gradient(165deg, rgba(22, 16, 34, 0.94) 0%, rgba(7, 8, 14, 0.99) 100%);
+      border-color: rgba(251, 191, 36, 0.34);
+      box-shadow:
+        0 20px 48px -12px rgba(0, 0, 0, 0.92),
+        0 0 38px -12px rgba(244, 63, 94, 0.38),
+        inset 0 1px 0 0 rgba(253, 224, 71, 0.25);
+    }
+
+    .insignia-card.infinite-apex-card:hover {
+      border-color: rgba(253, 224, 71, 0.78);
+      box-shadow:
+        0 28px 56px -12px rgba(0, 0, 0, 0.95),
+        0 0 54px -8px rgba(251, 191, 36, 0.55),
+        0 0 32px -6px rgba(244, 63, 94, 0.45),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.32);
+    }
+
+    @keyframes infiniteAuraPulse {
+      0%, 100% {
+        opacity: 0.52;
+        transform: scale(0.97);
+      }
+      50% {
+        opacity: 0.92;
+        transform: scale(1.04);
+      }
+    }
+
+    .infinite-aura-ring {
+      animation: infiniteAuraPulse 3.6s ease-in-out infinite;
+    }
+
+    .crest-stage {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Division Filter Pill Styling */
+    .filter-pill {
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .filter-pill.active {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #fef3c7;
+      box-shadow: 0 0 20px -4px rgba(251, 191, 36, 0.35);
+    }
+
+    /* Subtle floating glint particles */
+    @keyframes glintFloat {
+      0%, 100% { opacity: 0.15; transform: translateY(0px) scale(0.9); }
+      50% { opacity: 0.75; transform: translateY(-4px) scale(1.15); }
+    }
+
+    .glint-dot {
+      animation: glintFloat var(--dur, 4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Toast transition */
+    #copyToast {
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-amber-400/25 selection:text-amber-100">
+
+  <!-- Ambient Architectural Grid -->
+  <div class="vault-grid fixed inset-0 pointer-events-none z-0"></div>
+
+  <!-- Main Gallery Wrapper -->
+  <main class="relative z-10 max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14">
+
+    <!-- Minimalist Museum Header -->
+    <header class="text-center max-w-5xl mx-auto mb-8 sm:mb-10">
+      <div class="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-white/[0.03] border border-white/[0.08] mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
+        <span class="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-slate-300">
+          16 Divisions · 1★ to 5★ Per Division · 80 Ranked Emblems
+        </span>
+      </div>
+
+      <h1 class="font-mythic text-2xl sm:text-4xl font-bold tracking-[0.12em] uppercase text-white">
+        Legendary Streak Rank Vault
+      </h1>
+
+      <p class="mt-2.5 text-xs sm:text-sm text-slate-400 leading-relaxed max-w-2xl mx-auto">
+        Complete 80-tier collector's gallery progressing from <span class="text-slate-200 font-medium">1★ to 5★</span> across 16 divisions—culminating in the transcendent <span class="text-amber-300 font-medium">Infinite Apex</span> insignia.
+      </p>
+
+      <!-- Instant Day-to-Rank Calculator Pill Bar -->
+      <div class="mt-6 max-w-2xl mx-auto rounded-2xl bg-[#0c0f18]/90 border border-white/[0.09] p-3 sm:px-4 sm:py-3 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.85)] backdrop-blur-md">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 w-full sm:w-auto justify-center sm:justify-start">
+            <label for="streakDayInput" class="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-slate-400">
+              Streak Days
+            </label>
+            <input
+              id="streakDayInput"
+              type="number"
+              min="1"
+              max="9999999"
+              placeholder="e.g. 365"
+              class="w-28 sm:w-32 px-3 py-1.5 rounded-xl bg-black/60 border border-white/15 focus:border-amber-400/70 focus:outline-none font-mono-tech text-xs font-bold text-amber-200 text-center placeholder:text-slate-600"
+            />
+            <button
+              type="button"
+              id="clearCalcBtn"
+              class="hidden px-2.5 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 font-mono-tech text-[10px] text-slate-300 uppercase tracking-wider"
+            >
+              Reset
+            </button>
+          </div>
+
+          <div id="calcResultSummary" class="flex flex-wrap items-center justify-center sm:justify-end gap-2 text-xs">
+            <span class="font-mono-tech text-[11px] text-slate-400">
+              Type any day count (<span class="text-slate-200">1 – 100,000+</span>) to resolve exact rank & crest
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sleek Division Filter Pills -->
+      <nav
+        id="divisionFilters"
+        aria-label="Filter ranks by division"
+        class="mt-6 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2"
+      >
+        <!-- Filter buttons populated dynamically -->
+      </nav>
+    </header>
+
+    <!-- 80-TIER SHOWCASE GRID (5 cols on xl so every row = 1 complete 1★→5★ Division) -->
+    <section
+      id="crestGrid"
+      aria-label="80 Legendary Streak SVG Crests"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-5"
+    >
+      <!-- Cards injected cleanly via JavaScript -->
+    </section>
+
+  </main>
+
+  <!-- Floating Copy Confirmation Toast -->
+  <div
+    id="copyToast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#0f1420]/95 border border-amber-400/40 text-xs font-medium text-white shadow-[0_12px_32px_rgba(0,0,0,0.85)] backdrop-blur-xl"
+  >
+    <svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M4.5 10.5l3.5 3.5 7.5-8" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span id="copyToastText">Standalone SVG copied to clipboard</span>
+  </div>
+
+  <script>
+    /**
+     * 16 Divisions × 5 Sub-Tiers (1★ to 5★) = 80 Legendary Ranks
+     * Smoothly scales from Day 1 all the way to 100,000+ Days (~274 Years).
+     */
+    const DIVISIONS = [
+      {
+        id: "iron-ember",
+        filterLabel: "01 · EMBER",
+        name: "IRON EMBER",
+        milestones: [1, 2, 3, 4, 5],
+        palette: {
+          light: "#fde68a",
+          mid: "#c27838",
+          dark: "#5c3419",
+          accent: "#fb923c",
+          starFill: "#fbbf24",
+          glow: "rgba(234, 88, 12, 0.34)",
+          border: "rgba(251, 146, 60, 0.42)"
+        }
+      },
+      {
+        id: "bronze-vanguard",
+        filterLabel: "02 · BRONZE",
+        name: "BRONZE VANGUARD",
+        milestones: [7, 10, 13, 17, 21],
+        palette: {
+          light: "#fed7aa",
+          mid: "#d97736",
+          dark: "#6c2e12",
+          accent: "#fdba74",
+          starFill: "#fdba74",
+          glow: "rgba(217, 119, 54, 0.38)",
+          border: "rgba(234, 88, 12, 0.45)"
+        }
+      },
+      {
+        id: "silver-sentinel",
+        filterLabel: "03 · SILVER",
+        name: "SILVER SENTINEL",
+        milestones: [25, 30, 36, 42, 50],
+        palette: {
+          light: "#ffffff",
+          mid: "#94a3b8",
+          dark: "#334155",
+          accent: "#e2e8f0",
+          starFill: "#f8fafc",
+          glow: "rgba(148, 163, 184, 0.38)",
+          border: "rgba(203, 213, 225, 0.46)"
+        }
+      },
+      {
+        id: "viridian-emerald",
+        filterLabel: "04 · EMERALD",
+        name: "VIRIDIAN EMERALD",
+        milestones: [60, 70, 80, 90, 100],
+        palette: {
+          light: "#fef3c7",
+          mid: "#10b981",
+          dark: "#064e3b",
+          accent: "#6ee7b7",
+          starFill: "#fde68a",
+          glow: "rgba(16, 185, 129, 0.40)",
+          border: "rgba(52, 211, 153, 0.48)"
+        }
+      },
+      {
+        id: "jade-warden",
+        filterLabel: "05 · JADE",
+        name: "JADE WARDEN",
+        milestones: [115, 130, 145, 160, 180],
+        palette: {
+          light: "#ccfbf1",
+          mid: "#14b8a6",
+          dark: "#115e59",
+          accent: "#5eead4",
+          starFill: "#99f6e4",
+          glow: "rgba(20, 184, 166, 0.42)",
+          border: "rgba(45, 212, 191, 0.50)"
+        }
+      },
+      {
+        id: "sovereign-gold",
+        filterLabel: "06 · GOLD",
+        name: "SOVEREIGN GOLD",
+        milestones: [200, 225, 250, 275, 300],
+        palette: {
+          light: "#fef9c3",
+          mid: "#eab308",
+          dark: "#78350f",
+          accent: "#fde047",
+          starFill: "#fef08a",
+          glow: "rgba(234, 179, 8, 0.44)",
+          border: "rgba(250, 204, 21, 0.52)"
+        }
+      },
+      {
+        id: "astral-platinum",
+        filterLabel: "07 · PLATINUM",
+        name: "ASTRAL PLATINUM",
+        milestones: [330, 365, 400, 440, 480],
+        palette: {
+          light: "#cffafe",
+          mid: "#06b6d4",
+          dark: "#164e63",
+          accent: "#67e8f9",
+          starFill: "#a5f3fc",
+          glow: "rgba(6, 182, 212, 0.45)",
+          border: "rgba(34, 211, 238, 0.52)"
+        }
+      },
+      {
+        id: "cobalt-sapphire",
+        filterLabel: "08 · SAPPHIRE",
+        name: "COBALT SAPPHIRE",
+        milestones: [520, 565, 615, 670, 730],
+        palette: {
+          light: "#dbeafe",
+          mid: "#2563eb",
+          dark: "#1e1b4b",
+          accent: "#93c5fd",
+          starFill: "#fde047",
+          glow: "rgba(59, 130, 246, 0.48)",
+          border: "rgba(96, 165, 250, 0.55)"
+        }
+      },
+      {
+        id: "imperial-diamond",
+        filterLabel: "09 · DIAMOND",
+        name: "IMPERIAL DIAMOND",
+        milestones: [800, 875, 950, 1025, 1100],
+        palette: {
+          light: "#ffffff",
+          mid: "#7dd3fc",
+          dark: "#1e3a8a",
+          accent: "#e0f2fe",
+          starFill: "#ffffff",
+          glow: "rgba(125, 211, 252, 0.52)",
+          border: "rgba(186, 230, 253, 0.58)"
+        }
+      },
+      {
+        id: "royal-amethyst",
+        filterLabel: "10 · AMETHYST",
+        name: "ROYAL AMETHYST",
+        milestones: [1200, 1320, 1450, 1600, 1750],
+        palette: {
+          light: "#fae8ff",
+          mid: "#9333ea",
+          dark: "#3b0764",
+          accent: "#f5d0fe",
+          starFill: "#fbcfe8",
+          glow: "rgba(168, 85, 247, 0.52)",
+          border: "rgba(192, 132, 252, 0.58)"
+        }
+      },
+      {
+        id: "obsidian-eclipse",
+        filterLabel: "11 · ECLIPSE",
+        name: "OBSIDIAN ECLIPSE",
+        milestones: [1900, 2100, 2300, 2500, 2750],
+        palette: {
+          light: "#e0e7ff",
+          mid: "#4f46e5",
+          dark: "#1e1b4b",
+          accent: "#a5b4fc",
+          starFill: "#e0e7ff",
+          glow: "rgba(99, 102, 241, 0.55)",
+          border: "rgba(129, 140, 248, 0.60)"
+        }
+      },
+      {
+        id: "crimson-heroic",
+        filterLabel: "12 · HEROIC",
+        name: "CRIMSON HEROIC",
+        milestones: [3000, 3250, 3500, 3750, 4000],
+        palette: {
+          light: "#ffe4e6",
+          mid: "#e11d48",
+          dark: "#881337",
+          accent: "#fbbf24",
+          starFill: "#fde047",
+          glow: "rgba(225, 29, 72, 0.56)",
+          border: "rgba(251, 113, 133, 0.62)"
+        }
+      },
+      {
+        id: "phoenix-mythic",
+        filterLabel: "13 · MYTHIC",
+        name: "PHOENIX MYTHIC",
+        milestones: [4400, 4800, 5200, 5600, 6000],
+        palette: {
+          light: "#ffedd5",
+          mid: "#f97316",
+          dark: "#7c2d12",
+          accent: "#fde047",
+          starFill: "#fef08a",
+          glow: "rgba(249, 115, 22, 0.58)",
+          border: "rgba(251, 146, 60, 0.65)"
+        }
+      },
+      {
+        id: "solar-grandmaster",
+        filterLabel: "14 · GRANDMASTER",
+        name: "SOLAR GRANDMASTER",
+        milestones: [6500, 7000, 7500, 8200, 9000],
+        palette: {
+          light: "#ffffff",
+          mid: "#f59e0b",
+          dark: "#78350f",
+          accent: "#fef08a",
+          starFill: "#ffffff",
+          glow: "rgba(245, 158, 11, 0.62)",
+          border: "rgba(253, 224, 71, 0.68)"
+        }
+      },
+      {
+        id: "celestial-sovereign",
+        filterLabel: "15 · CELESTIAL",
+        name: "CELESTIAL SOVEREIGN",
+        milestones: [10000, 12000, 14500, 17000, 20000],
+        palette: {
+          light: "#ffffff",
+          mid: "#ec4899",
+          dark: "#500724",
+          accent: "#67e8f9",
+          starFill: "#ffffff",
+          glow: "rgba(236, 72, 153, 0.66)",
+          border: "rgba(244, 114, 182, 0.72)"
+        }
+      },
+      {
+        id: "infinite-apex",
+        filterLabel: "16 · INFINITE APEX",
+        name: "INFINITE APEX",
+        milestones: [25000, 35000, 50000, 75000, 100000],
+        palette: {
+          light: "#ffffff",
+          mid: "#f43f5e",
+          dark: "#4c0519",
+          accent: "#fde047",
+          starFill: "#ffffff",
+          glow: "rgba(251, 191, 36, 0.76)",
+          border: "rgba(253, 224, 71, 0.84)"
+        }
+      }
+    ];
+
+    const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V"];
+
+    // Build flattened 80-rank catalog (16 Divisions × 5 Stars each)
+    const RANK_TIERS = [];
+    DIVISIONS.forEach((div, divIdx) => {
+      div.milestones.forEach((days, subIdx) => {
+        const rankNumber = divIdx * 5 + subIdx + 1;
+        const stars = subIdx + 1; // 1★ to 5★ in every single division
+        RANK_TIERS.push({
+          rank: rankNumber,
+          code: `RANK ${String(rankNumber).padStart(2, "0")} · ${ROMAN_NUMERALS[subIdx]}`,
+          divisionId: div.id,
+          divisionIndex: divIdx + 1, // 1..16
+          subIndex: subIdx + 1,      // 1..5
+          title: `${div.name} ${ROMAN_NUMERALS[subIdx]}`,
+          stars,
+          days,
+          palette: div.palette,
+          isInfiniteApex: divIdx === DIVISIONS.length - 1
+        });
+      });
+    });
+
+    /**
+     * Resolves any day count (>= 1) to its earned Rank Tier, Next Rank Tier,
+     * and exact progress percentage toward the next star/division.
+     */
+    function calculateRankFromDays(rawDays) {
+      const days = Math.max(1, Math.floor(Number(rawDays) || 1));
+      let earnedIdx = 0;
+
+      for (let i = 0; i < RANK_TIERS.length; i++) {
+        if (days >= RANK_TIERS[i].days) {
+          earnedIdx = i;
+        } else {
+          break;
+        }
+      }
+
+      const currentTier = RANK_TIERS[earnedIdx];
+      const nextTier = RANK_TIERS[earnedIdx + 1] || null;
+      let progressPct = 100;
+      let daysRemaining = 0;
+
+      if (nextTier) {
+        const span = Math.max(1, nextTier.days - currentTier.days);
+        const gained = Math.max(0, days - currentTier.days);
+        progressPct = Math.min(100, Math.max(0, Math.round((gained / span) * 100)));
+        daysRemaining = Math.max(0, nextTier.days - days);
+      }
+
+      return {
+        days,
+        currentTier,
+        nextTier,
+        progressPct,
+        daysRemaining
+      };
+    }
+
+    /**
+     * Helper to build symmetric left + right wing blades from polygon point arrays
+     * defined on the left half (mirrored automatically across x = 120).
+     */
+    function buildSymmetricWingBlades(leftPolygons, gradId, accentColor, strokeOpacity = 0.45) {
+      return leftPolygons.map((poly, idx) => {
+        const rightPoints = poly.points
+          .map(([x, y]) => `${(240 - x).toFixed(1)},${y.toFixed(1)}`)
+          .join(" ");
+        const leftPoints = poly.points
+          .map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`)
+          .join(" ");
+
+        const fill = poly.customFill ? poly.customFill : (poly.useAccent ? accentColor : `url(#${gradId})`);
+        const fillOpacity = poly.opacity ?? (idx % 2 === 0 ? 0.92 : 0.68);
+        const strokeCol = poly.customStroke || accentColor;
+
+        return `
+          <polygon points="${leftPoints}" fill="${fill}" fill-opacity="${fillOpacity}" stroke="${strokeCol}" stroke-width="0.7" stroke-opacity="${strokeOpacity}" stroke-linejoin="round" />
+          <polygon points="${rightPoints}" fill="${fill}" fill-opacity="${fillOpacity}" stroke="${strokeCol}" stroke-width="0.7" stroke-opacity="${strokeOpacity}" stroke-linejoin="round" />
+        `;
+      }).join("");
+    }
+
+    /**
+     * Helper to generate a precision architectural compass/celestial star
+     * with alternating cardinal & ordinal facets for authentic metallic bevels.
+     */
+    function buildFacetedStar(pointsCount, outerR, innerR, secondaryR, gradId, accentColor) {
+      const cx = 120, cy = 120;
+      let facets = "";
+      const step = (Math.PI * 2) / pointsCount;
+
+      for (let i = 0; i < pointsCount; i++) {
+        const angle = -Math.PI / 2 + i * step;
+        const isMajor = pointsCount <= 6 || i % 2 === 0;
+        const rTip = isMajor ? outerR : secondaryR;
+
+        const tipX = cx + Math.cos(angle) * rTip;
+        const tipY = cy + Math.sin(angle) * rTip;
+
+        const leftAngle = angle - step / 2;
+        const rightAngle = angle + step / 2;
+
+        const lX = cx + Math.cos(leftAngle) * innerR;
+        const lY = cy + Math.sin(leftAngle) * innerR;
+        const rX = cx + Math.cos(rightAngle) * innerR;
+        const rY = cy + Math.sin(rightAngle) * innerR;
+
+        // Two beveled triangular halves per star point (lit facet + shaded facet)
+        facets += `
+          <polygon points="${cx},${cy} ${lX.toFixed(1)},${lY.toFixed(1)} ${tipX.toFixed(1)},${tipY.toFixed(1)}"
+            fill="${accentColor}" fill-opacity="${isMajor ? '0.95' : '0.78'}" />
+          <polygon points="${cx},${cy} ${tipX.toFixed(1)},${tipY.toFixed(1)} ${rX.toFixed(1)},${rY.toFixed(1)}"
+            fill="url(#${gradId})" fill-opacity="${isMajor ? '0.92' : '0.72'}" />
+        `;
+      }
+      return facets;
+    }
+
+    /**
+     * Generates a crisp 5-point star polygon at (cx, cy) with outer radius R and inner radius r.
+     */
+    function createStarPoints(cx, cy, outerR, innerR) {
+      const pts = [];
+      for (let i = 0; i < 10; i++) {
+        const angle = -Math.PI / 2 + (i * Math.PI) / 5;
+        const r = i % 2 === 0 ? outerR : innerR;
+        pts.push(`${(cx + Math.cos(angle) * r).toFixed(2)},${(cy + Math.sin(angle) * r).toFixed(2)}`);
+      }
+      return pts.join(" ");
+    }
+
+    /**
+     * Renders the Free Fire-inspired bottom star pips (1★ to 5★) nestled inside
+     * an architectural obsidian & metallic chevron ribbon below the core medallion.
+     */
+    function renderBottomStarPips(tier, gradId) {
+      const count = tier.stars;
+      const p = tier.palette;
+      const spacing = count === 5 ? 16 : 18;
+      const startX = 120 - ((count - 1) * spacing) / 2;
+      const ribbonHalfWidth = Math.max(36, ((count - 1) * spacing) / 2 + 21);
+
+      const starNodes = Array.from({ length: count }, (_, idx) => {
+        const x = startX + idx * spacing;
+        const distFromCenter = Math.abs(idx - (count - 1) / 2);
+        const y = 187 - distFromCenter * 1.4;
+        const isCenterStar = count % 2 === 1 && idx === Math.floor(count / 2);
+        const outerR = isCenterStar ? 6.4 : 5.3;
+        const innerR = outerR * 0.44;
+        const pts = createStarPoints(x, y, outerR, innerR);
+
+        return `
+          <g>
+            <polygon points="${pts}" fill="${p.starFill}" stroke="#05060a" stroke-width="0.75" stroke-linejoin="round" />
+            <circle cx="${x.toFixed(1)}" cy="${(y - 0.6).toFixed(1)}" r="1.1" fill="#ffffff" fill-opacity="0.9" />
+          </g>
+        `;
+      }).join("");
+
+      return `
+        <!-- Integrated Bottom Star Pip Ribbon (${count}★) -->
+        <g id="star-ribbon-rank-${tier.rank}">
+          <!-- Dark Obsidian Chevron Ribbon Backing -->
+          <polygon
+            points="${(120 - ribbonHalfWidth - 7).toFixed(1)},185 ${(120 - ribbonHalfWidth).toFixed(1)},177 ${(120 + ribbonHalfWidth).toFixed(1)},177 ${(120 + ribbonHalfWidth + 7).toFixed(1)},185 ${(120 + ribbonHalfWidth - 3).toFixed(1)},196 120,199 ${(120 - ribbonHalfWidth + 3).toFixed(1)},196"
+            fill="#06080e"
+            fill-opacity="0.97"
+            stroke="url(#${gradId})"
+            stroke-width="1.35"
+            stroke-linejoin="round"
+          />
+          <!-- Inner Accent Hairline -->
+          <line
+            x1="${(120 - ribbonHalfWidth + 5).toFixed(1)}"
+            y1="179.2"
+            x2="${(120 + ribbonHalfWidth - 5).toFixed(1)}"
+            y2="179.2"
+            stroke="${p.accent}"
+            stroke-width="0.6"
+            stroke-opacity="0.48"
+          />
+          ${starNodes}
+        </g>
+      `;
+    }
+
+    /**
+     * Formats day counts cleanly, adding commas for thousands and compacting 100K+ milestones.
+     */
+    function formatDayCount(days) {
+      const n = Math.max(0, Math.floor(Number(days) || 0));
+      if (n >= 1000000) {
+        return (n / 1000000).toFixed(1).replace(/\.0$/, "") + "M+";
+      }
+      if (n >= 100000) {
+        return Math.floor(n / 1000) + "K";
+      }
+      return n.toLocaleString("en-US");
+    }
+
+    /**
+     * Dynamically adjusts font size, letter spacing, and vertical centering
+     * so 1-digit through 6-character day counts fit cleanly inside the inner bezel.
+     */
+    function getBadgeTypography(formattedStr) {
+      const len = formattedStr.length;
+      if (len <= 2) {
+        return { fontSize: "21", letterSpacing: "0.02em", yOffset: "123" };
+      }
+      if (len === 3) {
+        return { fontSize: "18.5", letterSpacing: "0.01em", yOffset: "122.5" };
+      }
+      if (len === 4) {
+        return { fontSize: "15.5", letterSpacing: "0em", yOffset: "122" };
+      }
+      if (len === 5) {
+        return { fontSize: "13.2", letterSpacing: "-0.02em", yOffset: "121.5" };
+      }
+      return { fontSize: "11.5", letterSpacing: "-0.03em", yOffset: "121" };
+    }
+
+    /**
+     * Recessed Dark-Obsidian Core Medallion (Present in all 60 Ranks)
+     * Houses the formatted dayCount + micro "DAY"/"DAYS" label with razor-sharp contrast.
+     */
+    function renderCoreMedallion(tier, gradId) {
+      const p = tier.palette;
+      const formattedDays = formatDayCount(tier.days);
+      const typo = getBadgeTypography(formattedDays);
+      const unitLabel = tier.days === 1 ? "DAY" : "DAYS";
+
+      return `
+        <g id="core-medallion-rank-${tier.rank}">
+          <!-- Outer Metallic Bezel Ring -->
+          <circle cx="120" cy="120" r="35.5" fill="#040508" stroke="url(#${gradId})" stroke-width="2.6" />
+          <!-- Recessed Dark Obsidian Core -->
+          <circle cx="120" cy="120" r="32.2" fill="#06080e" />
+          <!-- Subtle Inner Hairline Ring -->
+          <circle cx="120" cy="120" r="29.4" fill="none" stroke="${p.accent}" stroke-width="0.65" stroke-opacity="0.45" />
+          <!-- Top Specular Glass Arc -->
+          <path d="M 96 105 A 28 28 0 0 1 144 105" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-opacity="0.16" stroke-linecap="round" />
+          <!-- Cardinal Micro-Diamonds -->
+          <polygon points="120,88.5 122,90.5 120,92.5 118,90.5" fill="${p.accent}" fill-opacity="0.9" />
+          <polygon points="88.5,120 90.5,118 92.5,120 90.5,122" fill="${p.accent}" fill-opacity="0.7" />
+          <polygon points="151.5,120 149.5,122 147.5,120 149.5,118" fill="${p.accent}" fill-opacity="0.7" />
+
+          <!-- Formatted Day Count -->
+          <text
+            x="120"
+            y="${typo.yOffset}"
+            text-anchor="middle"
+            fill="#ffffff"
+            font-family="'JetBrains Mono', monospace"
+            font-weight="700"
+            font-size="${typo.fontSize}"
+            letter-spacing="${typo.letterSpacing}"
+          >${formattedDays}</text>
+
+          <!-- Micro Unit Label -->
+          <text
+            x="120"
+            y="136.5"
+            text-anchor="middle"
+            fill="${p.accent}"
+            font-family="'JetBrains Mono', monospace"
+            font-weight="600"
+            font-size="6.8"
+            letter-spacing="0.22em"
+            opacity="0.92"
+          >${unitLabel}</text>
+        </g>
+      `;
+    }
+
+    /**
+     * Generates the complete bespoke inline SVG Crest for any of the 80 Ranks.
+     * Evolves across all 16 Divisions and scales wings/auras across 1★ to 5★ sub-tiers.
+     */
+    function buildCrestSVG(tier, overrideDays = null) {
+      const p = tier.palette;
+      const div = tier.divisionIndex; // 1..16
+      const sub = tier.subIndex;      // 1..5
+      const gradId = `crestGrad_${tier.rank}${overrideDays !== null ? "_live" : ""}`;
+      const auraGradId = `auraGrad_${tier.rank}${overrideDays !== null ? "_live" : ""}`;
+      const wingSpanBoost = (sub - 1) * 3.2;
+
+      let auraLayer = "";
+      let crownLayer = "";
+      let wingBlades = [];
+      let starPointsCount = 4;
+      let starOuterR = 54 + sub * 1.4;
+      let starInnerR = 23;
+      let starSecondaryR = 42;
+
+      if (div === 1) {
+        // Division 01: Iron Ember
+        starPointsCount = 4;
+        starOuterR = 54 + sub * 1.5;
+        starInnerR = 22;
+        starSecondaryR = 40;
+        wingBlades = [
+          { points: [[88, 114], [46 - wingSpanBoost, 102], [58 - wingSpanBoost * 0.6, 121], [88, 124]], opacity: 0.88 },
+          { points: [[88, 125], [56 - wingSpanBoost * 0.7, 128], [68, 140], [90, 134]], useAccent: true, opacity: 0.65 }
+        ];
+      } else if (div === 2) {
+        // Division 02: Bronze Vanguard
+        starPointsCount = 4;
+        starOuterR = 57 + sub * 1.5;
+        starInnerR = 23;
+        starSecondaryR = 43;
+        wingBlades = [
+          { points: [[87, 112], [38 - wingSpanBoost, 94], [52 - wingSpanBoost * 0.6, 116], [87, 121]], opacity: 0.92 },
+          { points: [[87, 122], [48 - wingSpanBoost * 0.7, 123], [62, 138], [89, 132]], useAccent: true, opacity: 0.72 }
+        ];
+      } else if (div === 3) {
+        // Division 03: Silver Sentinel
+        starPointsCount = 6;
+        starOuterR = 58 + sub * 1.4;
+        starInnerR = 24;
+        starSecondaryR = 46;
+        wingBlades = [
+          { points: [[86, 109], [32 - wingSpanBoost, 86], [48 - wingSpanBoost * 0.6, 111], [86, 119]], opacity: 0.94 },
+          { points: [[86, 120], [42 - wingSpanBoost * 0.7, 118], [58, 136], [88, 131]], useAccent: true, opacity: 0.76 },
+          { points: [[90, 132], [56, 140], [72, 150], [93, 141]], opacity: 0.62 }
+        ];
+      } else if (div === 4) {
+        // Division 04: Viridian Emerald
+        starPointsCount = 8;
+        starOuterR = 60 + sub * 1.4;
+        starInnerR = 25;
+        starSecondaryR = 46;
+        auraLayer = `<circle cx="120" cy="120" r="64" fill="none" stroke="${p.accent}" stroke-width="0.75" stroke-dasharray="3 5" stroke-opacity="0.45" />`;
+        wingBlades = [
+          { points: [[86, 107], [28 - wingSpanBoost, 82], [44 - wingSpanBoost * 0.6, 108], [85, 118]], opacity: 0.95 },
+          { points: [[85, 119], [38 - wingSpanBoost * 0.7, 115], [54, 133], [87, 129]], useAccent: true, opacity: 0.78 },
+          { points: [[88, 130], [50, 138], [67, 150], [92, 141]], opacity: 0.65 }
+        ];
+      } else if (div === 5) {
+        // Division 05: Jade Warden — 8-point mariner star + twin lotus arcs
+        starPointsCount = 8;
+        starOuterR = 61 + sub * 1.4;
+        starInnerR = 25;
+        starSecondaryR = 48;
+        auraLayer = `
+          <circle cx="120" cy="120" r="66" fill="none" stroke="${p.accent}" stroke-width="0.85" stroke-opacity="0.46" />
+          <polygon points="120,48 192,120 120,192 48,120" fill="none" stroke="${p.mid}" stroke-width="0.7" stroke-opacity="0.38" />
+        `;
+        wingBlades = [
+          { points: [[85, 106], [26 - wingSpanBoost, 79], [43 - wingSpanBoost * 0.6, 106], [85, 117]], opacity: 0.95 },
+          { points: [[85, 118], [36 - wingSpanBoost * 0.7, 113], [53, 132], [87, 128]], useAccent: true, opacity: 0.80 },
+          { points: [[88, 129], [48, 137], [65, 149], [91, 140]], opacity: 0.66 }
+        ];
+      } else if (div === 6) {
+        // Division 06: Sovereign Gold
+        starPointsCount = 8;
+        starOuterR = 62 + sub * 1.4;
+        starInnerR = 26;
+        starSecondaryR = 49;
+        auraLayer = `
+          <circle cx="120" cy="120" r="68" fill="none" stroke="${p.accent}" stroke-width="0.9" stroke-opacity="0.42" />
+          <circle cx="120" cy="120" r="62" fill="none" stroke="url(#${gradId})" stroke-width="0.7" stroke-dasharray="6 4" stroke-opacity="0.55" />
+        `;
+        wingBlades = [
+          { points: [[85, 105], [24 - wingSpanBoost, 76], [42 - wingSpanBoost * 0.6, 105], [85, 116]], opacity: 0.96 },
+          { points: [[85, 117], [34 - wingSpanBoost * 0.7, 111], [52, 131], [87, 128]], useAccent: true, opacity: 0.80 },
+          { points: [[88, 129], [46, 136], [64, 149], [91, 140]], opacity: 0.68 }
+        ];
+      } else if (div === 7) {
+        // Division 07: Astral Platinum
+        starPointsCount = 8;
+        starOuterR = 63 + sub * 1.4;
+        starInnerR = 26;
+        starSecondaryR = 50;
+        auraLayer = `
+          <circle cx="120" cy="120" r="71" fill="none" stroke="${p.accent}" stroke-width="1" stroke-opacity="0.48" />
+          <polygon points="120,44 196,120 120,196 44,120" fill="none" stroke="${p.mid}" stroke-width="0.7" stroke-opacity="0.35" />
+        `;
+        wingBlades = [
+          { points: [[85, 104], [22 - wingSpanBoost, 72], [40 - wingSpanBoost * 0.6, 103], [84, 116]], opacity: 0.96 },
+          { points: [[84, 117], [31 - wingSpanBoost * 0.7, 109], [50, 129], [86, 127]], useAccent: true, opacity: 0.82 },
+          { points: [[87, 128], [44, 135], [62, 148], [90, 139]], opacity: 0.70 }
+        ];
+      } else if (div === 8) {
+        // Division 08: Cobalt Sapphire
+        starPointsCount = 12;
+        starOuterR = 64 + sub * 1.3;
+        starInnerR = 27;
+        starSecondaryR = 50;
+        crownLayer = `
+          <polygon points="120,38 126,56 120,52 114,56" fill="${p.accent}" stroke="url(#${gradId})" stroke-width="0.8" />
+        `;
+        auraLayer = `<circle cx="120" cy="120" r="73" fill="none" stroke="${p.accent}" stroke-width="0.9" stroke-dasharray="2 4" stroke-opacity="0.55" />`;
+        wingBlades = [
+          { points: [[85, 102], [20 - wingSpanBoost, 68], [38 - wingSpanBoost * 0.6, 101], [84, 115]], opacity: 0.96 },
+          { points: [[84, 116], [28 - wingSpanBoost * 0.7, 106], [48, 127], [86, 126]], useAccent: true, opacity: 0.82 },
+          { points: [[86, 127], [40, 133], [58, 146], [89, 138]], opacity: 0.72 },
+          { points: [[90, 139], [54, 147], [70, 157], [93, 147]], useAccent: true, opacity: 0.58 }
+        ];
+      } else if (div === 9) {
+        // Division 09: Imperial Diamond
+        starPointsCount = 12;
+        starOuterR = 65 + sub * 1.3;
+        starInnerR = 27;
+        starSecondaryR = 52;
+        crownLayer = `
+          <polygon points="120,34 127,54 120,50 113,54" fill="#ffffff" stroke="url(#${gradId})" stroke-width="0.9" />
+          <polygon points="105,44 111,57 103,56" fill="${p.accent}" opacity="0.85" />
+          <polygon points="135,44 129,57 137,56" fill="${p.accent}" opacity="0.85" />
+        `;
+        auraLayer = `
+          <circle cx="120" cy="120" r="76" fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity="0.45" />
+          <circle cx="120" cy="120" r="69" fill="none" stroke="${p.accent}" stroke-width="0.8" stroke-dasharray="8 4" stroke-opacity="0.55" />
+        `;
+        wingBlades = [
+          { points: [[84, 101], [18 - wingSpanBoost, 64], [36 - wingSpanBoost * 0.6, 99], [84, 114]], opacity: 0.97 },
+          { points: [[84, 115], [26 - wingSpanBoost * 0.7, 103], [46, 125], [86, 125]], useAccent: true, opacity: 0.85 },
+          { points: [[86, 126], [38, 131], [56, 145], [89, 137]], opacity: 0.74 },
+          { points: [[90, 138], [52, 146], [68, 156], [93, 146]], useAccent: true, opacity: 0.62 }
+        ];
+      } else if (div === 10) {
+        // Division 10: Royal Amethyst
+        starPointsCount = 12;
+        starOuterR = 66 + sub * 1.3;
+        starInnerR = 28;
+        starSecondaryR = 53;
+        crownLayer = `
+          <polygon points="120,31 128,53 120,48 112,53" fill="${p.accent}" stroke="#ffffff" stroke-width="0.8" />
+          <polygon points="102,41 110,56 100,54" fill="url(#${gradId})" />
+          <polygon points="138,41 130,56 140,54" fill="url(#${gradId})" />
+        `;
+        auraLayer = `
+          <circle cx="120" cy="120" r="78" fill="none" stroke="${p.accent}" stroke-width="1.1" stroke-opacity="0.48" />
+          <polygon points="120,40 189,80 189,160 120,200 51,160 51,80" fill="none" stroke="${p.mid}" stroke-width="0.8" stroke-opacity="0.42" />
+        `;
+        wingBlades = [
+          { points: [[84, 100], [16 - wingSpanBoost, 60], [34 - wingSpanBoost * 0.6, 97], [83, 113]], opacity: 0.97 },
+          { points: [[83, 114], [24 - wingSpanBoost * 0.7, 100], [45, 124], [85, 124]], useAccent: true, opacity: 0.86 },
+          { points: [[85, 125], [36, 129], [55, 144], [89, 136]], opacity: 0.76 },
+          { points: [[89, 137], [50, 145], [67, 156], [93, 146]], useAccent: true, opacity: 0.65 }
+        ];
+      } else if (div === 11) {
+        // Division 11: Obsidian Eclipse — Dual crescent eclipse halo + 12-point star
+        starPointsCount = 12;
+        starOuterR = 67 + sub * 1.3;
+        starInnerR = 28;
+        starSecondaryR = 54;
+        crownLayer = `
+          <polygon points="120,29 128,52 120,47 112,52" fill="#ffffff" stroke="${p.accent}" stroke-width="0.85" />
+          <polygon points="100,40 109,55 99,53" fill="url(#${gradId})" />
+          <polygon points="140,40 131,55 141,53" fill="url(#${gradId})" />
+        `;
+        auraLayer = `
+          <circle cx="120" cy="120" r="80" fill="none" stroke="${p.accent}" stroke-width="1.1" stroke-opacity="0.52" />
+          <circle cx="120" cy="120" r="73" fill="none" stroke="${p.mid}" stroke-width="1.2" stroke-dasharray="14 6" stroke-opacity="0.62" />
+        `;
+        wingBlades = [
+          { points: [[84, 99], [15 - wingSpanBoost, 58], [33 - wingSpanBoost * 0.6, 95], [83, 112]], customFill: "#13152e", customStroke: p.accent, opacity: 0.96 },
+          { points: [[83, 113], [23 - wingSpanBoost * 0.7, 98], [44, 123], [85, 123]], useAccent: true, opacity: 0.88 },
+          { points: [[85, 124], [35, 128], [54, 143], [88, 135]], opacity: 0.78 },
+          { points: [[88, 136], [48, 144], [65, 155], [92, 145]], useAccent: true, opacity: 0.66 }
+        ];
+      } else if (div === 12) {
+        // Division 12: Crimson Heroic
+        starPointsCount = 12;
+        starOuterR = 68 + sub * 1.3;
+        starInnerR = 28;
+        starSecondaryR = 55;
+        crownLayer = `
+          <polygon points="120,28 129,52 120,46 111,52" fill="#fde047" stroke="#ffffff" stroke-width="0.85" />
+          <polygon points="99,39 109,55 98,53" fill="url(#${gradId})" stroke="#fde047" stroke-width="0.6" />
+          <polygon points="141,39 131,55 142,53" fill="url(#${gradId})" stroke="#fde047" stroke-width="0.6" />
+        `;
+        auraLayer = `
+          <circle cx="120" cy="120" r="82" fill="none" stroke="${p.accent}" stroke-width="1.2" stroke-opacity="0.52" />
+          <circle cx="120" cy="120" r="74" fill="none" stroke="${p.mid}" stroke-width="1" stroke-dasharray="4 3" stroke-opacity="0.65" />
+        `;
+        wingBlades = [
+          { points: [[84, 98], [14 - wingSpanBoost, 55], [32 - wingSpanBoost * 0.6, 94], [83, 112]], opacity: 0.98 },
+          { points: [[83, 113], [22 - wingSpanBoost * 0.7, 97], [43, 122], [85, 123]], useAccent: true, opacity: 0.88 },
+          { points: [[85, 124], [33, 127], [53, 142], [88, 135]], opacity: 0.78 },
+          { points: [[88, 136], [46, 143], [64, 155], [92, 145]], useAccent: true, opacity: 0.68 },
+          { points: [[92, 146], [60, 154], [76, 164], [96, 153]], opacity: 0.56 }
+        ];
+      } else if (div === 13) {
+        // Division 13: Phoenix Mythic — Flame-swept 5-blade wings + 16-point star
+        starPointsCount = 16;
+        starOuterR = 69 + sub * 1.3;
+        starInnerR = 29;
+        starSecondaryR = 56;
+        crownLayer = `
+          <polygon points="120,26 129,51 120,45 111,51" fill="#fde047" stroke="#ffffff" stroke-width="0.9" />
+          <polygon points="98,37 108,54 97,52" fill="url(#${gradId})" stroke="#fde047" stroke-width="0.6" />
+          <polygon points="142,37 132,54 143,52" fill="url(#${gradId})" stroke="#fde047" stroke-width="0.6" />
+        `;
+        auraLayer = `
+          <circle cx="120" cy="120" r="83" fill="none" stroke="${p.accent}" stroke-width="1.2" stroke-opacity="0.56" />
+          <circle cx="120" cy="120" r="75" fill="none" stroke="${p.mid}" stroke-width="1.1" stroke-dasharray="7 3" stroke-opacity="0.68" />
+        `;
+        wingBlades = [
+          { points: [[83, 97], [13 - wingSpanBoost, 52], [31 - wingSpanBoost * 0.6, 93], [82, 111]], opacity: 0.98 },
+          { points: [[82, 112], [20 - wingSpanBoost * 0.7, 95], [42, 121], [84, 122]], useAccent: true, opacity: 0.90 },
+          { points: [[84, 123], [31, 126], [52, 141], [87, 134]], opacity: 0.80 },
+          { points: [[87, 135], [45, 142], [63, 154], [91, 144]], useAccent: true, opacity: 0.70 },
+          { points: [[91, 145], [59, 153], [75, 163], [95, 152]], opacity: 0.60 }
+        ];
+      } else if (div === 14) {
+        // Division 14: Solar Grandmaster
+        starPointsCount = 16;
+        starOuterR = 70 + sub * 1.3;
+        starInnerR = 29;
+        starSecondaryR = 57;
+        crownLayer = `
+          <polygon points="120,24 130,50 120,44 110,50" fill="#ffffff" stroke="#fde047" stroke-width="1" />
+          <polygon points="97,35 108,53 96,51" fill="#fde047" />
+          <polygon points="143,35 132,53 144,51" fill="#fde047" />
+          <polygon points="82,47 94,58 84,59" fill="url(#${gradId})" />
+          <polygon points="158,47 146,58 156,59" fill="url(#${gradId})" />
+        `;
+        auraLayer = `
+          <circle cx="120" cy="120" r="85" fill="none" stroke="#fef08a" stroke-width="1.3" stroke-opacity="0.58" />
+          <circle cx="120" cy="120" r="77" fill="none" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="10 4" stroke-opacity="0.65" />
+          <polygon points="120,32 208,120 120,208 32,120" fill="none" stroke="#fde047" stroke-width="0.8" stroke-opacity="0.42" />
+        `;
+        wingBlades = [
+          { points: [[83, 96], [12 - wingSpanBoost, 50], [30 - wingSpanBoost * 0.6, 92], [82, 111]], opacity: 0.98 },
+          { points: [[82, 112], [19 - wingSpanBoost * 0.7, 94], [41, 120], [84, 122]], useAccent: true, opacity: 0.90 },
+          { points: [[84, 123], [30, 125], [51, 141], [87, 134]], opacity: 0.82 },
+          { points: [[87, 135], [44, 141], [62, 154], [91, 144]], useAccent: true, opacity: 0.72 },
+          { points: [[91, 145], [58, 153], [74, 163], [95, 152]], opacity: 0.62 }
+        ];
+      } else if (div === 15) {
+        // Division 15: Celestial Sovereign — Octagram astrolabe + prismatic cyan-magenta wings
+        starPointsCount = 16;
+        starOuterR = 71 + sub * 1.3;
+        starInnerR = 29.5;
+        starSecondaryR = 58.5;
+        crownLayer = `
+          <polygon points="120,21 130,49 120,43 110,49" fill="#ffffff" stroke="#67e8f9" stroke-width="1" />
+          <polygon points="95,33 107,52 95,50" fill="#67e8f9" />
+          <polygon points="145,33 133,52 145,50" fill="#67e8f9" />
+          <polygon points="79,45 92,57 81,58" fill="url(#${gradId})" />
+          <polygon points="161,45 148,57 159,58" fill="url(#${gradId})" />
+        `;
+        auraLayer = `
+          <circle cx="120" cy="120" r="88" fill="none" stroke="#67e8f9" stroke-width="1.2" stroke-opacity="0.60" />
+          <circle cx="120" cy="120" r="79" fill="none" stroke="#ec4899" stroke-width="1.1" stroke-dasharray="8 4" stroke-opacity="0.68" />
+          <polygon points="120,30 210,120 120,210 30,120" fill="none" stroke="#67e8f9" stroke-width="0.8" stroke-opacity="0.45" />
+          <rect x="56" y="56" width="128" height="128" fill="none" stroke="#f472b6" stroke-width="0.75" stroke-opacity="0.38" />
+        `;
+        wingBlades = [
+          { points: [[82, 95], [10 - wingSpanBoost, 46], [28 - wingSpanBoost * 0.6, 90], [81, 110]], opacity: 0.98 },
+          { points: [[81, 111], [17 - wingSpanBoost * 0.7, 92], [40, 119], [83, 121]], useAccent: true, opacity: 0.92 },
+          { points: [[83, 122], [28, 124], [50, 140], [86, 133]], opacity: 0.84 },
+          { points: [[86, 134], [43, 140], [61, 153], [90, 143]], useAccent: true, opacity: 0.74 },
+          { points: [[90, 144], [57, 152], [73, 162], [94, 151]], opacity: 0.64 }
+        ];
+      } else {
+        // Division 16: INFINITE APEX — Extreme Legendary Badass with Interlocking Infinity (∞) Aura,
+        // 6-Blade Obsidian-Plasma Seraphic Wings, 24-Tick Sacred Ring & 5-Spire Sovereign Crown
+        starPointsCount = 16;
+        starOuterR = 73 + sub * 1.4;
+        starInnerR = 30;
+        starSecondaryR = 60;
+
+        const ticks = Array.from({ length: 24 }, (_, i) => {
+          const a = (i * Math.PI * 2) / 24;
+          const r1 = i % 2 === 0 ? 84 : 86;
+          const r2 = 91;
+          return `<line x1="${(120 + Math.cos(a) * r1).toFixed(1)}" y1="${(120 + Math.sin(a) * r1).toFixed(1)}" x2="${(120 + Math.cos(a) * r2).toFixed(1)}" y2="${(120 + Math.sin(a) * r2).toFixed(1)}" stroke="#fde047" stroke-width="${i % 2 === 0 ? '1.3' : '0.7'}" stroke-opacity="0.72" />`;
+        }).join("");
+
+        auraLayer = `
+          <!-- Outer Shockwave Aura -->
+          <circle cx="120" cy="120" r="95" fill="url(#${auraGradId})" opacity="0.32" />
+          <circle cx="120" cy="120" r="91" fill="none" stroke="#fde047" stroke-width="1.2" stroke-opacity="0.65" />
+          <circle cx="120" cy="120" r="81" fill="none" stroke="#f43f5e" stroke-width="1.3" stroke-dasharray="6 3" stroke-opacity="0.75" />
+          ${ticks}
+          <!-- Interlocking Infinity (∞) Plasma Energy Ribbons -->
+          <path
+            d="M 120 120 C 92 78, 22 78, 22 120 C 22 162, 92 162, 120 120 C 148 78, 218 78, 218 120 C 218 162, 148 162, 120 120 Z"
+            fill="none"
+            stroke="#fde047"
+            stroke-width="2.4"
+            stroke-opacity="0.82"
+          />
+          <path
+            d="M 120 120 C 96 86, 30 86, 30 120 C 30 154, 96 154, 120 120 C 144 86, 210 86, 210 120 C 210 154, 144 154, 120 120 Z"
+            fill="none"
+            stroke="#f43f5e"
+            stroke-width="1.5"
+            stroke-opacity="0.88"
+          />
+          <!-- Cosmic Energy Shards -->
+          <polygon points="22,64 26,72 22,76 18,72" fill="#fde047" opacity="0.9" />
+          <polygon points="218,64 222,72 218,76 214,72" fill="#fde047" opacity="0.9" />
+          <polygon points="34,174 37,180 34,183 31,180" fill="#fb7185" opacity="0.85" />
+          <polygon points="206,174 209,180 206,183 203,180" fill="#fb7185" opacity="0.85" />
+        `;
+
+        crownLayer = `
+          <!-- 5-Spire Abyssal Sovereign Crown -->
+          <polygon points="120,18 131,48 120,41 109,48" fill="#ffffff" stroke="#fde047" stroke-width="1.1" />
+          <polygon points="94,30 107,51 94,49" fill="#fde047" stroke="#f43f5e" stroke-width="0.7" />
+          <polygon points="146,30 133,51 146,49" fill="#fde047" stroke="#f43f5e" stroke-width="0.7" />
+          <polygon points="75,43 90,56 78,58" fill="#f43f5e" stroke="#fde047" stroke-width="0.7" />
+          <polygon points="165,43 150,56 162,58" fill="#f43f5e" stroke="#fde047" stroke-width="0.7" />
+          <circle cx="120" cy="34" r="2.4" fill="#f43f5e" />
+        `;
+
+        // 6-Blade Razor Obsidian & Gold-Plasma Seraphic Wings
+        wingBlades = [
+          { points: [[82, 93], [8 - wingSpanBoost, 42], [26 - wingSpanBoost * 0.6, 88], [81, 109]], customFill: "#14091a", customStroke: "#fde047", opacity: 0.96 },
+          { points: [[81, 108], [14 - wingSpanBoost * 0.8, 74], [34 - wingSpanBoost * 0.5, 108], [82, 118]], useAccent: true, opacity: 0.94 },
+          { points: [[82, 119], [20 - wingSpanBoost * 0.6, 105], [42, 126], [84, 127]], opacity: 0.90 },
+          { points: [[84, 128], [28, 129], [50, 142], [87, 136]], customFill: "#1a0b22", customStroke: "#fb7185", opacity: 0.92 },
+          { points: [[87, 137], [42, 143], [60, 155], [91, 145]], useAccent: true, opacity: 0.80 },
+          { points: [[91, 146], [56, 155], [73, 165], [95, 153]], opacity: 0.72 }
+        ];
+      }
+      const wingsMarkup = buildSymmetricWingBlades(wingBlades, gradId, p.accent, div === DIVISIONS.length ? 0.8 : 0.48);
+      const starMarkup = buildFacetedStar(starPointsCount, starOuterR, starInnerR, starSecondaryR, gradId, p.accent);
+      const displayTier = overrideDays !== null ? { ...tier, days: overrideDays } : tier;
+      const coreMarkup = renderCoreMedallion(displayTier, gradId);
+      const ribbonMarkup = renderBottomStarPips(displayTier, gradId);
+
+      return `
+        <svg viewBox="0 0 240 240" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${p.light}" />
+              <stop offset="52%" stop-color="${p.mid}" />
+              <stop offset="100%" stop-color="${p.dark}" />
+            </linearGradient>
+            <radialGradient id="${auraGradId}" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fde047" stop-opacity="0.85" />
+              <stop offset="55%" stop-color="#f43f5e" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#05060a" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          ${auraLayer}
+          ${crownLayer}
+          ${wingsMarkup}
+          ${starMarkup}
+          ${coreMarkup}
+          ${ribbonMarkup}
+        </svg>
+      `;
+    }
+
+    /**
+     * Copies standalone SVG markup cleanly using execCommand fallback for iframe compatibility.
+     */
+    function copySvgToClipboard(svgMarkup, rankTitle) {
+      const textarea = document.createElement("textarea");
+      textarea.value = svgMarkup.trim();
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      let copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch (err) {
+        copied = false;
+      }
+      document.body.removeChild(textarea);
+
+      const toast = document.getElementById("copyToast");
+      const toastText = document.getElementById("copyToastText");
+      toastText.textContent = copied
+        ? `${rankTitle} — SVG copied to clipboard`
+        : `Unable to copy ${rankTitle} SVG`;
+
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-4");
+      }, 2200);
+    }
+
+    /**
+     * Renders division filter pills, instant day-to-rank lookup, and the 80-rank collector grid.
+     */
+    function initVault() {
+      const filtersContainer = document.getElementById("divisionFilters");
+      const gridContainer = document.getElementById("crestGrid");
+      const dayInput = document.getElementById("streakDayInput");
+      const clearCalcBtn = document.getElementById("clearCalcBtn");
+      const calcSummary = document.getElementById("calcResultSummary");
+
+      let activeDivision = "all";
+      let calculatedState = null;
+
+      function renderFilters() {
+        const allBtn = `
+          <button
+            type="button"
+            data-div="all"
+            class="filter-pill ${activeDivision === "all" ? "active" : ""} px-3 py-1.5 rounded-full text-[11px] font-mono-tech font-semibold tracking-wider uppercase bg-white/[0.03] border border-white/[0.08] text-slate-300 hover:border-white/25 hover:text-white"
+          >
+            ALL ${RANK_TIERS.length}
+          </button>
+        `;
+
+        const divBtns = DIVISIONS.map((div) => `
+          <button
+            type="button"
+            data-div="${div.id}"
+            class="filter-pill ${activeDivision === div.id ? "active" : ""} px-3 py-1.5 rounded-full text-[11px] font-mono-tech font-semibold tracking-wider uppercase bg-white/[0.03] border border-white/[0.08] text-slate-300 hover:border-white/25 hover:text-white"
+          >
+            ${div.filterLabel}
+          </button>
+        `).join("");
+
+        filtersContainer.innerHTML = allBtn + divBtns;
+
+        filtersContainer.querySelectorAll("button[data-div]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeDivision = btn.getAttribute("data-div");
+            renderFilters();
+            renderCards();
+          });
+        });
+      }
+
+      function renderCards() {
+        const visibleTiers = activeDivision === "all"
+          ? RANK_TIERS
+          : RANK_TIERS.filter((t) => t.divisionId === activeDivision);
+
+        gridContainer.innerHTML = visibleTiers.map((tier) => {
+          const isMatchedRank = calculatedState && calculatedState.currentTier.rank === tier.rank;
+          const displayDays = isMatchedRank ? calculatedState.days : tier.days;
+          const svgMarkup = buildCrestSVG(tier, isMatchedRank ? displayDays : null);
+          const starsText = "★".repeat(tier.stars);
+          const formattedMilestone = formatDayCount(displayDays);
+
+          return `
+            <article
+              id="rank-card-${tier.rank}"
+              class="insignia-card ${tier.isInfiniteApex ? "infinite-apex-card" : ""} ${isMatchedRank ? "ring-2 ring-amber-400/90 shadow-[0_0_45px_-8px_rgba(251,191,36,0.65)]" : ""} group rounded-2xl p-4 sm:p-5 flex flex-col items-center text-center overflow-hidden"
+              style="--card-glow: ${tier.palette.glow}; --card-border: ${tier.palette.border};"
+            >
+              ${tier.isInfiniteApex ? `
+                <div class="infinite-aura-ring pointer-events-none absolute inset-3 rounded-full bg-gradient-to-tr from-rose-500/15 via-amber-400/15 to-purple-500/15 blur-xl"></div>
+              ` : ""}
+
+              <!-- Top Rank Code & Copy SVG Action -->
+              <div class="relative z-10 w-full flex items-center justify-between gap-2 mb-1">
+                <span class="font-mono-tech text-[10px] font-semibold tracking-[0.16em] ${isMatchedRank ? "text-amber-300" : "text-slate-400"} uppercase">
+                  ${tier.code}${isMatchedRank ? " · ACTIVE" : ""}
+                </span>
+
+                <button
+                  type="button"
+                  data-copy-rank="${tier.rank}"
+                  title="Copy standalone SVG"
+                  class="opacity-85 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-opacity px-2 py-0.5 rounded-md bg-white/[0.06] hover:bg-amber-400/20 border border-white/[0.12] hover:border-amber-400/50 font-mono-tech text-[10px] font-semibold text-slate-200 hover:text-amber-200"
+                >
+                  SVG
+                </button>
+              </div>
+
+              <!-- Central Crest Stage -->
+              <div class="crest-stage relative z-10 w-40 h-40 sm:w-44 sm:h-44 my-1 flex items-center justify-center">
+                ${svgMarkup}
+              </div>
+
+              <!-- Rank Title & Star Sub-Tier Pill -->
+              <div class="relative z-10 mt-1 w-full">
+                <h2 class="font-mythic text-xs sm:text-[13px] font-bold tracking-[0.1em] uppercase ${tier.isInfiniteApex ? "text-amber-200" : "text-slate-100"}">
+                  ${tier.title}
+                </h2>
+
+                <div class="mt-2 inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-black/50 border border-white/[0.08]">
+                  <span class="text-[10px] tracking-widest" style="color: ${tier.palette.starFill};">${starsText}</span>
+                  <span class="w-1 h-1 rounded-full bg-white/20"></span>
+                  <span class="font-mono-tech text-[10px] font-semibold text-slate-300">
+                    ${formattedMilestone} ${displayDays === 1 ? "DAY" : "DAYS"}
+                  </span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        gridContainer.querySelectorAll("button[data-copy-rank]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const rankNum = Number(btn.getAttribute("data-copy-rank"));
+            const tier = RANK_TIERS.find((t) => t.rank === rankNum);
+            if (tier) {
+              const isMatchedRank = calculatedState && calculatedState.currentTier.rank === tier.rank;
+              const liveDays = isMatchedRank ? calculatedState.days : null;
+              copySvgToClipboard(buildCrestSVG(tier, liveDays), tier.title);
+            }
+          });
+        });
+      }
+
+      function handleDayLookup() {
+        const raw = dayInput.value.trim();
+        if (!raw) {
+          calculatedState = null;
+          clearCalcBtn.classList.add("hidden");
+          calcSummary.innerHTML = `
+            <span class="font-mono-tech text-[11px] text-slate-400">
+              Type any day count (<span class="text-slate-200">1 – 100,000+</span>) to resolve exact rank & crest
+            </span>
+          `;
+          renderCards();
+          return;
+        }
+
+        calculatedState = calculateRankFromDays(raw);
+        clearCalcBtn.classList.remove("hidden");
+
+        const { currentTier, nextTier, progressPct, daysRemaining } = calculatedState;
+        const starsStr = "★".repeat(currentTier.stars);
+
+        calcSummary.innerHTML = `
+          <span class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 font-mythic text-[11px] font-bold text-amber-200 tracking-wider">
+            ${currentTier.title} (${starsStr})
+          </span>
+          <span class="font-mono-tech text-[11px] text-slate-300">
+            ${nextTier
+              ? `Next: <strong class="text-white">${nextTier.title}</strong> in <strong class="text-amber-300">${formatDayCount(daysRemaining)}d</strong> (${progressPct}%)`
+              : `<strong class="text-amber-300">MAX TRANSCENDENT RANK</strong>`}
+          </span>
+        `;
+
+        if (activeDivision !== "all" && activeDivision !== currentTier.divisionId) {
+          activeDivision = "all";
+          renderFilters();
+        }
+        renderCards();
+
+        const targetCard = document.getElementById(`rank-card-${currentTier.rank}`);
+        if (targetCard) {
+          targetCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+
+      dayInput.addEventListener("input", handleDayLookup);
+      clearCalcBtn.addEventListener("click", () => {
+        dayInput.value = "";
+        handleDayLookup();
+      });
+
+      renderFilters();
+      renderCards();
+    }
+
+    window.addEventListener("DOMContentLoaded", initVault);
+  </script>
+</body>
+</html>

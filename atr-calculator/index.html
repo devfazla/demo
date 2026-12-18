@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#176b55">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<title>Profit Calc</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f4f6f8; --card: #fff; --text: #17212b; --muted: #687684;
+    --line: #e3e8ed; --accent: #176b55; --accent-soft: #e8f4ef;
+    --good: #147a4b; --bad: #c0392b;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, Segoe UI, sans-serif;
+  }
+  main {
+    width: min(980px, calc(100% - 28px));
+    margin: 28px auto 48px;
+  }
+
+  /* Clean, minimalist top header */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 4px 2px 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+  .header-icon {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+  .app-logo {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+  }
+  .header-text { min-width: 0; }
+  h1 {
+    margin: 0;
+    font-size: clamp(19px, 3vw, 24px);
+    font-weight: 750;
+    letter-spacing: -.45px;
+    line-height: 1.15;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .app-scroll { min-width: 0; }
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 21px;
+    box-shadow: 0 5px 20px #17212b08;
+  }
+  .breakdown-card { margin-top: 18px; }
+  .right-col { min-width: 0; }
+  h2 { font-size: 18px; margin: 0 0 16px; user-select: none; -webkit-user-select: none; }
+  .field { margin-bottom: 14px; }
+  label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  label span { color: var(--muted); font-weight: 400; }
+  input, select {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid #cfd8df;
+    border-radius: 9px;
+    padding: 10px 12px;
+    font: inherit;
+    color: var(--text);
+    background: white;
+    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #176b5518; }
+  .hint { color: var(--muted); font-size: 12px; margin: 5px 0 0; }
+  .currency-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .results { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .metric { background: #f7f9fa; border: 1px solid var(--line); border-radius: 12px; padding: 13px; min-width: 0; }
+  .metric.primary { background: var(--accent-soft); border-color: #cce6d9; }
+  .metric .name { font-size: 12px; color: var(--muted); margin-bottom: 4px; user-select: none; -webkit-user-select: none; }
+  .metric .value {
+    font-size: clamp(18px, 3vw, 24px);
+    font-weight: 750;
+    overflow-wrap: anywhere;
+    letter-spacing: -.4px;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .metric.primary .value { color: var(--accent); }
+  .metric .sub { color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .section-label {
+    grid-column: 1/-1;
+    font-size: 12px;
+    font-weight: 750;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    margin: 8px 0 -2px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .negative { color: var(--bad) !important; }
+  .positive { color: var(--good) !important; }
+  .breakdown-row { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; font-size: 13.5px; border-bottom: 1px solid #f0f3f6; }
+  .breakdown-row:last-of-type { border-bottom: 0; }
+  .breakdown-row span:first-child { color: var(--muted); user-select: none; -webkit-user-select: none; }
+  .breakdown-row strong {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  button {
+    border: 0;
+    border-radius: 9px;
+    min-height: 44px;
+    padding: 9px 14px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+  }
+  .reset { background: #e9edf1; color: var(--text); border: 1px solid var(--line); }
+  .reset:hover { background: #dfe5eb; }
+  .copy { background: var(--accent); color: white; }
+  .copy:hover { opacity: 0.92; }
+  .footnote { color: var(--muted); font-size: 12px; margin: 14px 2px 0; }
+
+  /* Prominent Calculate button */
+  .calculate-btn {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 16px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 4px 14px #176b552e;
+  }
+  .calculate-btn:hover { opacity: 0.94; }
+  .calculate-btn:active { transform: translateY(1px); }
+
+  /* Mobile Results screen header (hidden on desktop) */
+  .results-screen-header {
+    display: none;
+  }
+
+  /* Subtle desktop highlight when clicking Calculate */
+  @keyframes pulseHighlight {
+    0% { box-shadow: 0 0 0 0 #176b5544; }
+    50% { box-shadow: 0 0 0 6px #176b5522; }
+    100% { box-shadow: 0 5px 20px #17212b08; }
+  }
+  .right-col.highlight .card:first-child {
+    animation: pulseHighlight 0.6s ease;
+  }
+
+  /* Native App-Shell layout for Mobile & Tablet (respects OS status bar & OS navigation bar) */
+  @media (max-width: 900px) {
+    html, body {
+      height: 100dvh;
+      overflow: hidden;
+    }
+    main {
+      width: 100%;
+      height: 100dvh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      flex-shrink: 0;
+      margin: 0;
+      padding: calc(10px + var(--safe-top)) calc(14px + var(--safe-right)) 10px calc(14px + var(--safe-left));
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      gap: 10px;
+      z-index: 20;
+    }
+    .header-brand { gap: 10px; }
+    .header-icon { width: 34px; height: 34px; }
+    .app-logo { width: 34px; height: 34px; }
+    h1 { font-size: 17px; letter-spacing: -.3px; }
+    .header-actions { gap: 6px; }
+    .header-actions button {
+      min-height: 40px;
+      padding: 0 11px;
+      font-size: 12.5px;
+      border-radius: 9px;
+    }
+
+    .app-scroll {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      padding: 14px calc(14px + var(--safe-right)) calc(24px + var(--safe-bottom)) calc(14px + var(--safe-left));
+    }
+    .layout {
+      display: block;
+    }
+    .card {
+      padding: 16px;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px #17212b06;
+    }
+
+    /* Full-screen Results overlay on mobile/tablet */
+    .right-col {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--bg);
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .right-col.open {
+      display: flex;
+    }
+    .results-screen-header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: calc(10px + var(--safe-top)) calc(14px + var(--safe-right)) 10px calc(14px + var(--safe-left));
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+    }
+    .back-btn {
+      background: #edf1f4;
+      color: var(--text);
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 9px;
+      font-size: 13px;
+    }
+    .results-screen-title {
+      font-size: 16px;
+      font-weight: 750;
+      margin: 0;
+      color: var(--text);
+    }
+    .results-scroll {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      padding: 14px calc(14px + var(--safe-right)) calc(24px + var(--safe-bottom)) calc(14px + var(--safe-left));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .breakdown-card { margin-top: 0; }
+  }
+
+  @media (max-width: 420px) {
+    .btn-label { display: none; }
+    .header-actions button { min-width: 40px; padding: 0 10px; }
+    .results { gap: 8px; }
+    .metric { padding: 11px; }
+    .metric .value { font-size: clamp(16px, 4.6vw, 20px); }
+    .breakdown-row { font-size: 12.5px; gap: 10px; }
+  }
+
+  @media (max-width: 340px) {
+    .currency-row, .results { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="header-brand">
+      <div class="header-icon">
+        <img src="logo.png" alt="Profit Calc logo" class="app-logo" />
+      </div>
+      <div class="header-text">
+        <h1>Profit Calc</h1>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="reset" id="reset" type="button" aria-label="Reset all fields">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+          <path d="M3 3v5h5"></path>
+        </svg>
+        <span class="btn-label">Reset</span>
+      </button>
+      <button class="copy" id="copy" type="button" aria-label="Copy results">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span class="btn-label" id="copyText">Copy results</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-scroll" id="appScroll">
+    <div class="layout">
+      <section class="card tab-screen active" id="screen-inputs" data-tab="inputs">
+        <h2>1. Product &amp; cost inputs</h2>
+        <div class="field">
+          <label for="currency">Currency</label>
+          <select id="currency"><option value="৳">BDT (৳)</option><option value="$">USD ($)</option><option value="€">EUR (€)</option><option value="£">GBP (£)</option><option value="₹">INR (₹)</option></select>
+        </div>
+        <div class="currency-row">
+          <div class="field">
+            <label for="weight">Total weight <span>kg</span></label>
+            <input id="weight" type="number" inputmode="decimal" min="0" step="any" value="4">
+          </div>
+          <div class="field">
+            <label for="quantity">Quantity <span>products</span></label>
+            <input id="quantity" type="number" inputmode="numeric" min="1" step="1" value="50">
+          </div>
+        </div>
+        <div class="field">
+          <label for="shipping">Shipping cost <span>per kg</span></label>
+          <input id="shipping" type="number" inputmode="decimal" min="0" step="any" value="0" placeholder="e.g. 100">
+        </div>
+        <div class="field">
+          <label for="bottle">Bottle price <span>per product</span></label>
+          <input id="bottle" type="number" inputmode="decimal" min="0" step="any" value="0">
+        </div>
+        <div class="field">
+          <label for="delivery">Delivery charge <span>per product (your estimate)</span></label>
+          <input id="delivery" type="number" inputmode="decimal" min="0" step="any" value="0">
+        </div>
+        <div class="field">
+          <label for="ingredients">Ingredients price <span>per product</span></label>
+          <input id="ingredients" type="number" inputmode="decimal" min="0" step="any" value="0">
+        </div>
+        <div class="field">
+          <label for="marketing">Marketing cost <span>per product</span></label>
+          <input id="marketing" type="number" inputmode="decimal" min="0" step="any" value="0">
+        </div>
+        <div class="field">
+          <label for="target">Target selling price <span>per product</span></label>
+          <input id="target" type="number" inputmode="decimal" min="0" step="any" value="0" placeholder="Your planned selling price">
+        </div>
+        <p class="hint">All per-product inputs are multiplied by the total quantity. Shipping is calculated from total weight × shipping rate per kg.</p>
+
+        <button class="calculate-btn" id="calculateBtn" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+            <line x1="8" y1="6" x2="16" y2="6"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+            <line x1="8" y1="18" x2="16" y2="18"></line>
+          </svg>
+          <span>Calculate</span>
+        </button>
+      </section>
+
+      <div class="right-col" id="resultsScreen" aria-label="Calculation results screen">
+        <div class="results-screen-header">
+          <button class="back-btn" id="backToInputsBtn" type="button" aria-label="Back to inputs">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Edit</span>
+          </button>
+          <h2 class="results-screen-title">Results</h2>
+          <button class="copy" id="copyResultsMobile" type="button" aria-label="Copy results">
+            <span id="copyMobileText">Copy</span>
+          </button>
+        </div>
+        <div class="results-scroll">
+          <section class="card" id="screen-results">
+            <h2>2. Calculation results</h2>
+            <div class="results">
+              <div class="section-label">Cost summary</div>
+              <div class="metric primary"><div class="name">Total cost</div><div class="value" id="totalCost">৳0.00</div></div>
+              <div class="metric"><div class="name">Cost per product</div><div class="value" id="unitCost">৳0.00</div></div>
+              <div class="metric"><div class="name">Shipping total</div><div class="value" id="shippingTotal">৳0.00</div></div>
+              <div class="metric"><div class="name">Weight per product</div><div class="value" id="unitWeight">0 g</div></div>
+
+              <div class="section-label">Sales &amp; profit</div>
+              <div class="metric"><div class="name">Total revenue</div><div class="value" id="revenue">৳0.00</div></div>
+              <div class="metric primary"><div class="name">Total profit</div><div class="value" id="totalProfit">৳0.00</div></div>
+              <div class="metric"><div class="name">Profit per product</div><div class="value" id="unitProfit">৳0.00</div></div>
+              <div class="metric"><div class="name">Profit margin</div><div class="value" id="margin">0%</div></div>
+              <div class="metric"><div class="name">Markup on cost</div><div class="value" id="markup">0%</div></div>
+              <div class="metric"><div class="name">Break-even price</div><div class="value" id="breakEven">৳0.00</div><div class="sub">Per product</div></div>
+            </div>
+          </section>
+
+          <section class="card breakdown-card" id="screen-breakdown">
+            <h2>Cost breakdown</h2>
+            <div class="breakdown-row"><span>Bottle cost (total)</span><strong id="bottleTotal">৳0.00</strong></div>
+            <div class="breakdown-row"><span>Shipping cost (total)</span><strong id="shipBreak">৳0.00</strong></div>
+            <div class="breakdown-row"><span>Delivery cost (total)</span><strong id="deliveryTotal">৳0.00</strong></div>
+            <div class="breakdown-row"><span>Ingredients cost (total)</span><strong id="ingredientsTotal">৳0.00</strong></div>
+            <div class="breakdown-row"><span>Marketing cost (total)</span><strong id="marketingTotal">৳0.00</strong></div>
+            <p class="footnote">Assumption: every product sells at the target selling price, and delivery is budgeted for every product (maximum customer count = quantity).</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+(() => {
+  const STORAGE_KEY = 'product_cost_profit_calc_v1';
+  const ids = ['weight','quantity','shipping','bottle','delivery','ingredients','marketing','target','currency'];
+  const defaults = {
+    currency: '৳',
+    weight: '0',
+    quantity: '1',
+    shipping: '0',
+    bottle: '0',
+    delivery: '0',
+    ingredients: '0',
+    marketing: '0',
+    target: '0'
+  };
+  const validCurrencies = new Set(['৳', '$', '€', '£', '₹']);
+  const el = id => document.getElementById(id);
+
+  // Probe localStorage availability safely for restricted WebViews / privacy modes
+  const storageAvailable = (() => {
+    try {
+      const probeKey = '__pcpc_probe__';
+      window.localStorage.setItem(probeKey, '1');
+      window.localStorage.removeItem(probeKey);
+      return true;
+    } catch {
+      return false;
+    }
+  })();
+
+  const number = id => Math.max(0, Number(el(id).value) || 0);
+  const money = value => {
+    const symbol = el('currency').value;
+    return symbol + Number(value || 0).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  };
+  const setMoney = (id, value, profit=false) => {
+    const node = el(id);
+    if (!node) return;
+    node.textContent = money(value);
+    node.classList.toggle('negative', profit && value < 0);
+    node.classList.toggle('positive', profit && value > 0);
+  };
+
+  /* Mobile/Tablet full-screen Results navigation + Android hardware Back support */
+  const resultsScreen = el('resultsScreen');
+  const calculateBtn = el('calculateBtn');
+  const backToInputsBtn = el('backToInputsBtn');
+  const isMobileView = () => window.matchMedia('(max-width: 900px)').matches;
+  let resultsOpen = false;
+
+  function openResultsScreen(pushHistory = true) {
+    calculate();
+    if (isMobileView()) {
+      resultsOpen = true;
+      resultsScreen.classList.add('open');
+      const scroller = resultsScreen.querySelector('.results-scroll');
+      if (scroller) scroller.scrollTop = 0;
+      if (pushHistory) {
+        try {
+          history.pushState({ view: 'results' }, '');
+        } catch {
+          // Ignore history restrictions in sandboxed iframes
+        }
+      }
+    } else {
+      resultsScreen.classList.remove('highlight');
+      void resultsScreen.offsetWidth;
+      resultsScreen.classList.add('highlight');
+      resultsScreen.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  function closeResultsScreen() {
+    resultsOpen = false;
+    resultsScreen.classList.remove('open');
+  }
+
+  try {
+    history.replaceState({ view: 'inputs' }, '');
+  } catch {
+    // Ignore history restrictions
+  }
+
+  window.addEventListener('popstate', e => {
+    const view = (e.state && e.state.view) ? e.state.view : 'inputs';
+    if (view === 'results' && isMobileView()) {
+      resultsOpen = true;
+      resultsScreen.classList.add('open');
+    } else {
+      closeResultsScreen();
+    }
+  });
+
+  if (calculateBtn) {
+    calculateBtn.addEventListener('click', () => openResultsScreen(true));
+  }
+  if (backToInputsBtn) {
+    backToInputsBtn.addEventListener('click', () => {
+      if (resultsOpen) {
+        closeResultsScreen();
+        try {
+          if (history.state && history.state.view === 'results') {
+            history.back();
+          }
+        } catch {
+          // Ignore history restrictions
+        }
+      }
+    });
+  }
+
+  function saveState() {
+    if (!storageAvailable) return;
+    try {
+      const state = {};
+      ids.forEach(id => {
+        const node = el(id);
+        if (node) state[id] = String(node.value);
+      });
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // Ignore storage quota or privacy mode errors
+    }
+  }
+
+  function loadState() {
+    if (!storageAvailable) return;
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return;
+      ids.forEach(id => {
+        const node = el(id);
+        if (!node || !Object.prototype.hasOwnProperty.call(saved, id)) return;
+        const val = saved[id];
+        if (val === undefined || val === null) return;
+        const strVal = String(val);
+        if (id === 'currency') {
+          node.value = validCurrencies.has(strVal) ? strVal : defaults.currency;
+        } else {
+          // Preserve empty strings while editing; validate non-empty numeric values
+          if (strVal === '' || (!Number.isNaN(Number(strVal)) && Number.isFinite(Number(strVal)))) {
+            node.value = strVal;
+          } else {
+            node.value = defaults[id];
+          }
+        }
+      });
+    } catch {
+      // Ignore malformed JSON or inaccessible storage
+    }
+  }
+
+  function clearState() {
+    if (!storageAvailable) return;
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage access errors
+    }
+  }
+
+  function calculate() {
+    const w = number('weight'), q = number('quantity'), shippingRate = number('shipping');
+    const bottle = number('bottle'), delivery = number('delivery');
+    const ingredients = number('ingredients'), marketing = number('marketing'), target = number('target');
+    const shippingTotal = w * shippingRate;
+    const unitShipping = q > 0 ? shippingTotal / q : 0;
+    const unitCost = bottle + unitShipping + delivery + ingredients + marketing;
+    const totalCost = unitCost * q;
+    const revenue = target * q;
+    const unitProfit = target - unitCost;
+    const totalProfit = revenue - totalCost;
+    const margin = revenue > 0 ? totalProfit / revenue * 100 : 0;
+    const markup = totalCost > 0 ? totalProfit / totalCost * 100 : 0;
+    setMoney('totalCost', totalCost); setMoney('unitCost', unitCost);
+    setMoney('shippingTotal', shippingTotal); setMoney('revenue', revenue);
+    setMoney('totalProfit', totalProfit, true); setMoney('unitProfit', unitProfit, true);
+    setMoney('breakEven', unitCost);
+    setMoney('bottleTotal', bottle*q); setMoney('shipBreak', shippingTotal);
+    setMoney('deliveryTotal', delivery*q); setMoney('ingredientsTotal', ingredients*q);
+    setMoney('marketingTotal', marketing*q);
+    el('unitWeight').textContent = q > 0 ? (w * 1000 / q).toLocaleString('en-US', {maximumFractionDigits: 2}) + ' g' : '—';
+    el('margin').textContent = margin.toFixed(2) + '%';
+    el('markup').textContent = markup.toFixed(2) + '%';
+    el('margin').classList.toggle('negative', margin < 0);
+    el('markup').classList.toggle('negative', markup < 0);
+    window.currentSummary = [
+      'PRODUCT COST & PROFIT SUMMARY',
+      `Quantity: ${q} products`,
+      `Total weight: ${w} kg`,
+      `Weight per product: ${q ? (w*1000/q).toFixed(2) : 0} g`,
+      `Total cost: ${money(totalCost)}`,
+      `Cost per product: ${money(unitCost)}`,
+      `Target selling price per product: ${money(target)}`,
+      `Total revenue: ${money(revenue)}`,
+      `Profit per product: ${money(unitProfit)}`,
+      `Total profit: ${money(totalProfit)}`,
+      `Profit margin: ${margin.toFixed(2)}%`,
+      `Markup: ${markup.toFixed(2)}%`
+    ].join('\n');
+  }
+
+  function handleFieldUpdate() {
+    saveState();
+    calculate();
+  }
+
+  ids.forEach(id => {
+    const node = el(id);
+    if (!node) return;
+    node.addEventListener('input', handleFieldUpdate);
+    node.addEventListener('change', handleFieldUpdate);
+    node.addEventListener('blur', saveState);
+  });
+
+  // Flush latest values when app is backgrounded, closed, or reloaded
+  window.addEventListener('pagehide', saveState);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') saveState();
+  });
+
+  let resetTimer = null;
+  el('reset').addEventListener('click', () => {
+    clearState();
+    ids.forEach(id => { el(id).value = defaults[id]; });
+    calculate();
+    const label = el('reset').querySelector('.btn-label');
+    if (label) {
+      if (resetTimer) clearTimeout(resetTimer);
+      label.textContent = 'Reset ✓';
+      resetTimer = setTimeout(() => { label.textContent = 'Reset'; }, 1200);
+    }
+  });
+
+  el('reset').addEventListener('click', () => {
+    clearState();
+    ids.forEach(id => { el(id).value = defaults[id]; });
+    calculate();
+  });
+
+  async function copySummary(labelEl, defaultText) {
+    const setFeedback = () => {
+      if (labelEl) {
+        labelEl.textContent = 'Copied!';
+        setTimeout(() => labelEl.textContent = defaultText, 1400);
+      }
+    };
+    try {
+      await navigator.clipboard.writeText(window.currentSummary);
+      setFeedback();
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = window.currentSummary; document.body.appendChild(area);
+      area.select(); document.execCommand('copy'); area.remove();
+      setFeedback();
+    }
+  }
+
+  el('copy').addEventListener('click', () => copySummary(el('copyText'), 'Copy results'));
+  const copyResultsMobile = el('copyResultsMobile');
+  if (copyResultsMobile) {
+    copyResultsMobile.addEventListener('click', () => copySummary(el('copyMobileText'), 'Copy'));
+  }
+
+  loadState();
+  calculate();
+})();
+</script>
+</body>
+</html>
